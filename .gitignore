@@ -1,0 +1,21 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local agent state
+.claude/
+
+# Node (only if you ever add tooling)
+node_modules/
+npm-debug.log*
+
+# Build output (none today, but reserve)
+dist/
+build/

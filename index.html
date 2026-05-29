@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rituparna De — Curious first, Builder always</title>
+<meta name="description" content="Rituparna De — Senior PM shaping how machines, data and people meet on the factory floor." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:        #f3eee4;
+    --bg-2:      #ebe4d5;
+    --ink:       #16140f;
+    --ink-soft:  #4a4438;
+    --ink-mute:  #6f6757;
+    --rule:      #d8cfbb;
+    --accent:    #c2562b;
+    --accent-2:  oklch(0.62 0.13 38);
+    --hero-vw:   14vw;
+
+    /* [#10] Mono label scale — 3 sizes instead of 5 */
+    --mono-xs:   10px;   /* in-card / in-cell labels   */
+    --mono-sm:   11px;   /* page chrome                */
+    --mono-md:   13px;   /* interactive controls       */
+    --mono-track: 0.16em; /* [#11] single tracking token */
+
+    /* [#8] Shared section-intro H2 size */
+    --section-h2: clamp(32px, 3.4vw, 52px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    font-family: "Instrument Sans", ui-sans-serif, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  @media (pointer: coarse), (hover: none) {
+    body { cursor: auto; }
+    .cursor { display: none !important; }
+  }
+  .serif { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; }
+  .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: none; }
+  @media (pointer: coarse), (hover: none) { button { cursor: pointer; } }
+
+  /* ---------- Cursor ---------- */
+  .cursor {
+    position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+    border-radius: 999px; background: var(--ink);
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: width .25s ease, height .25s ease, background .25s ease, opacity .4s ease;
+    mix-blend-mode: difference;
+    filter: invert(1);
+  }
+  .cursor.is-hover {
+    width: 44px; height: 44px; background: var(--accent);
+  }
+  .cursor.is-text { width: 2px; height: 22px; border-radius: 1px; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 22px 36px;
+    pointer-events: none;
+    color: var(--ink);
+    background: rgba(243, 238, 228, 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .nav > * { pointer-events: auto; }
+  .nav .mark { font-family: "Instrument Serif"; font-size: 22px; letter-spacing: 0.01em; }
+  .nav .mark em { font-style: italic; }
+  .nav .center { display: flex; gap: 28px; font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase; }
+  .nav .center a { position: relative; padding: 8px 2px; opacity: .6; color: var(--ink); }
+  .nav .center a:hover { opacity: 1; }
+  .nav .center a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--ink);
+    transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.7,.05,.2,1);
+  }
+  .nav .center a:hover::after { transform: scaleX(1); }
+  .nav .right { justify-self: end; }
+  .nav-resume {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink); border: 1px solid var(--ink); border-radius: 999px;
+    padding: 7px 16px;
+    position: relative; overflow: hidden;
+    transition: color .45s ease;
+  }
+  .nav-resume::before {
+    content: ""; position: absolute; inset: 0; background: var(--ink);
+    transform: translateY(101%); transition: transform .55s cubic-bezier(.7,.05,.2,1);
+  }
+  .nav-resume:hover { color: var(--bg); }
+  .nav-resume:hover::before { transform: translateY(0); }
+  .nav-resume > * { position: relative; z-index: 1; }
+
+  /* ---------- Section frame ---------- */
+  main { position: relative; }
+  section.full {
+    height: 100svh;
+    min-height: 620px;
+    padding: 96px 36px 48px;
+    position: relative;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .section-tag {
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex; align-items: center; gap: 14px;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+  }
+  .section-tag .num { color: var(--accent); }
+  .section-tag .bar { width: 36px; height: 1px; background: currentColor; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    /* Headline scale dialled down from 14vw to 9vw because the headline
+       column is now ~62% of the viewport, not 100%. Visual weight stays
+       roughly equivalent. */
+    --hero-vw: 9vw;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 0 36px;
+  }
+  .hero-top {
+    height: 96px; display: flex; align-items: flex-end; justify-content: space-between;
+    padding-bottom: 16px;
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .hero-main {
+    /* 2-column split: headline 1.55fr, vertical rule auto, bio 1fr.
+       Roughly 62/38 in usable space — headline keeps the drama, bio
+       reads as a confident sibling, not a margin note. */
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) auto minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: stretch;
+    min-height: 0;
+  }
+  .hero-headline {
+    align-self: center;
+    display: flex; flex-direction: column;
+    padding: 6vh 0;
+    line-height: 0.92;
+    min-width: 0;
+  }
+  .hero-row {
+    display: flex; align-items: baseline; gap: clamp(16px, 2vw, 36px);
+    flex-wrap: wrap;
+  }
+  .hero-row.row-2 { justify-content: flex-end; }
+  .h-word {
+    font-size: clamp(72px, var(--hero-vw, 14vw), 220px);
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+  .h-word.italic { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
+  .h-word.sans   { font-family: "Instrument Sans"; font-weight: 500; }
+  .h-word .accent { color: var(--accent); }
+  /* [#14] Smaller connector — reads as secondary, not rival to the big words */
+  .h-thin {
+    font-family: "Instrument Serif"; font-style: italic;
+    font-size: clamp(20px, 2vw, 36px);
+    letter-spacing: -0.01em;
+    color: var(--ink-soft);
+    align-self: center;
+    transform: translateY(-0.18em);
+  }
+  @keyframes cuedrop { 0% { transform: translateY(-100%); } 60% { transform: translateY(100%); } 100% { transform: translateY(100%); } }
+
+  /* ---------- Hero vertical rule + bio context ----------
+     The rule echoes the scroll-cue line below — same cuedrop drip
+     animation, just tall, running the height of the headline column.
+     It's the visual rhyme that ties the two together. */
+  .hero-rule {
+    align-self: stretch;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8vh 0;
+  }
+  .hero-rule-line {
+    width: 1px; height: 100%; max-height: 520px;
+    background: var(--ink);
+    position: relative; overflow: hidden;
+    transform-origin: top;
+  }
+  .hero-rule-line::after {
+    content: ""; position: absolute; inset: 0; background: var(--bg);
+    transform: translateY(-100%);
+    animation: cuedrop 3s cubic-bezier(.6,.05,.2,1) infinite;
+    animation-delay: 1.4s;
+  }
+
+  .hero-context {
+    align-self: center;
+    display: flex; flex-direction: column;
+    gap: 22px;
+    padding: 6vh 0;
+    max-width: 36ch;
+    min-width: 0;
+  }
+  .hero-context .kicker {
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm);
+    letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-context .kicker::before {
+    content: ""; width: 24px; height: 1px; background: var(--accent);
+  }
+  .hero-context .bio {
+    font-family: "Instrument Sans"; font-weight: 400;
+    font-size: clamp(15px, 1.15vw, 19px);
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .hero-context .bio em {
+    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
+    color: var(--ink);
+  }
+  .hero-context .bio em.accent { color: var(--accent); }
+  .hero-context .meta {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs);
+    letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+  .hero-context .meta .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: heroPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes heroPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.35; transform: scale(0.7); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rule-line::after,
+    .hero-context .meta .dot { animation: none; }
+  }
+
+  /* ---------- Easter egg words ---------- */
+  .egg {
+    position: relative;
+    display: inline-block;
+    cursor: none;
+  }
+  .egg .egg-label {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, 6px);
+    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
+    font-size: clamp(16px, 1.4vw, 22px);
+    letter-spacing: -0.005em;
+    color: var(--accent);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease, transform .45s cubic-bezier(.7,.05,.2,1);
+    text-transform: none;
+    line-height: 1;
+    padding: 2px 6px;
+  }
+  .egg .egg-label::before {
+    content: "\201C"; margin-right: 2px;
+  }
+  .egg .egg-label::after {
+    content: "\201D"; margin-left: 2px;
+  }
+  .egg:hover .egg-label {
+    opacity: 1; transform: translate(-50%, -6px);
+  }
+  .egg .egg-underline {
+    position: absolute; left: 0; right: 0; bottom: 0.06em; height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .55s cubic-bezier(.7,.05,.2,1);
+  }
+  .egg:hover .egg-underline { transform: scaleX(1); }
+
+  /* ---------- About / Currently ---------- */
+  .grid-12 {
+    display: grid; grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    max-width: 1480px; margin: 0 auto; width: 100%;
+  }
+  .about { background: var(--bg); }
+  .about-grid {
+    margin-top: 32px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+    /* Explicit rows: row 1 takes all available vertical space (portrait +
+       prose), row 2 (stats) always sits at the bottom of the section.
+       Without this, auto-rows let the prose push stats below 100svh and
+       section overflow:hidden clips them out of view. */
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .about-portrait {
+    grid-column: 1 / span 4;
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+  }
+  .about-portrait .portrait-img {
+    /* Fill the placeholder cell — width × full row-1 height — and crop to
+       cover. object-position keeps the face roughly centered for a typical
+       half-body portrait; nudge to "center 30%" if the crop cuts the head. */
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .about-text {
+    grid-column: 6 / span 7;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    padding-bottom: 0;
+    /* min-height: 0 + overflow: hidden lets the prose clip cleanly inside
+       row 1 instead of overflowing the section and pushing the stats row
+       off-screen on short viewports. Trailing paragraphs may tuck under
+       the fold — acceptable trade to keep the stats row always visible. */
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* [#8] Unified section-intro H2 size; [#1 partial] weight:400 prevents faux-bold */
+  .about-text .lede {
+    font-family: "Instrument Sans"; font-size: var(--section-h2);
+    font-weight: 500;
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 22ch;
+    margin: 0 0 24px;
+  }
+  .about-text .lede em { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
+  .about-text .body {
+    font-size: 16px; line-height: 1.55; color: var(--ink-soft);
+    max-width: 52ch;
+  }
+  .stats {
+    grid-column: 1 / -1;
+    align-self: end;
+    margin-top: 24px;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .stat .k {
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 10px;
+  }
+  .stat .v {
+    font-family: "Instrument Serif"; font-size: clamp(22px, 2vw, 30px);
+    line-height: 1.05; letter-spacing: -0.01em;
+  }
+  .stat .v small {
+    font-family: "Instrument Sans"; font-size: 12px; font-weight: 500;
+    color: var(--ink-mute); display: block; margin-top: 6px; letter-spacing: 0;
+  }
+
+  /* ---------- Currently ---------- */
+  .currently {
+    background: var(--bg);
+    justify-content: space-between;
+  }
+  .currently .big-wrap { flex: 1; display: flex; align-items: center; }
+  .currently .big {
+    font-family: "Instrument Sans"; font-weight: 500;
+    font-size: clamp(36px, 4.2vw, 72px);
+    line-height: 1.04; letter-spacing: -0.025em;
+    max-width: 24ch;
+  }
+  .currently .big em {
+    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
+    color: var(--ink);
+  }
+  .currently .big .quiet { color: var(--ink-mute); }
+  .currently-meta {
+    margin-top: 24px;
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 48px;
+    align-items: start;
+    border-top: 1px solid var(--rule); padding-top: 20px;
+    flex-shrink: 0;
+  }
+  /* [#12] Orphan 15px → 16px (primary body token); em sub-label → 18px */
+  .meta-card .k {
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 10px;
+  }
+  .meta-card .v {
+    font-family: "Instrument Sans"; font-size: 16px; line-height: 1.5;
+  }
+  .meta-card .v .em { font-family: "Instrument Serif"; font-style: italic; font-size: 18px; }
+
+  /* ---------- Work / Card grid ---------- */
+  .reflections { background: var(--bg); justify-content: flex-start; }
+
+  .work-header {
+    display: flex; align-items: flex-start; gap: 48px;
+    flex-shrink: 0; margin-bottom: 20px;
+  }
+  /* [#8] Same section-intro scale as About lede */
+  .work-header h2 {
+    flex: 1;
+    font-family: "Instrument Sans"; font-weight: 500;
+    font-size: var(--section-h2);
+    letter-spacing: -0.02em; line-height: 1.1; margin: 0;
+  }
+  .work-header h2 em { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
+  .work-desc {
+    flex: 0 0 30%; font-size: 14px; line-height: 1.65;
+    color: var(--ink-soft); margin: 0; padding-top: 4px; max-width: 38ch;
+  }
+
+  /* 3-up card grid */
+  .work-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; flex: 1; min-height: 0;
+    align-items: start;
+  }
+  .work-card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px; background: var(--bg); color: var(--ink);
+    overflow: hidden;
+    transition: border-color .3s ease, transform .4s cubic-bezier(.7,.05,.2,1);
+    min-height: 0;
+  }
+  .work-card:hover { border-color: var(--ink); transform: translateY(-3px); }
+
+  /* top row: category pill + arrow */
+  .work-card-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px; flex-shrink: 0;
+  }
+  /* [#10] --mono-xs for in-card labels */
+  .work-card-category {
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-soft); padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 999px;
+  }
+  .work-card-arrow {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid var(--rule); background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--ink); flex-shrink: 0;
+    transition: background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .work-card:hover .work-card-arrow { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+  /* title + tags sit above the image */
+  .work-card-title {
+    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
+    font-size: clamp(15px, 1.25vw, 20px);
+    line-height: 1.22; letter-spacing: -0.01em;
+    margin: 0 0 10px; flex-shrink: 0;
+  }
+  .work-card-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    /* Reserve room for two tag rows so cards with a single tag still
+       align vertically with cards that need two (e.g. card 01's
+       "Manufacturing IT" + "Digital Transformation"). One pill = 25px,
+       gap = 6px → 25 + 6 + 25 = 56px. */
+    min-height: 56px;
+    align-content: flex-start;
+    margin-bottom: 12px; flex-shrink: 0;
+  }
+  /* [#10, #11] Unified xs size + standard tracking */
+  .work-card-tags .tag {
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); text-transform: uppercase;
+    padding: 4px 9px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  /* image fills remaining card height */
+  .work-card-image {
+    position: relative; flex: none; aspect-ratio: 4 / 3; border-radius: 6px;
+    overflow: hidden; min-height: 0;
+  }
+  .work-card-image .tex { position: absolute; inset: 0; }
+  .work-card-num {
+    position: absolute; bottom: 10px; right: 12px;
+    font-family: "Instrument Serif"; font-style: italic;
+    font-size: 26px; letter-spacing: -0.02em; z-index: 2;
+  }
+
+  /* card image textures (mirrors the bento cell language) */
+  .img-tomato { background: #c2562b; }
+  .img-tomato .tex {
+    background-image: radial-gradient(rgba(255,255,255,.2) 1px, transparent 2px);
+    background-size: 10px 10px;
+  }
+  .img-tomato .work-card-num { color: rgba(255,255,255,.5); }
+
+  .img-rice { background: #f1e9d3; }
+  .img-rice .tex {
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(0deg,  rgba(0,0,0,.07) 0 1px, transparent 1px 26px);
+  }
+  .img-rice .work-card-num { color: var(--accent); }
+
+  .img-ink { background: #2a2620; }
+  .img-ink .tex {
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px);
+  }
+  .img-ink .work-card-num { color: rgba(255,255,255,.3); }
+
+  /* [#11] Standard tracking */
+  .more {
+    margin-top: 14px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    color: var(--ink-mute);
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .more .right .blink { color: var(--accent); }
+
+  /* ---------- Whimsy / Bento ---------- */
+  .whimsy { background: var(--bg); }
+  .whimsy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 56px;
+    flex: 1; min-height: 0;
+    align-items: stretch;
+    margin-top: 24px;
+  }
+  .whimsy-left { display: flex; flex-direction: column; justify-content: center; }
+  /* [#8] Unified section-intro size; [#13] h2 default 700 → 600 so .bold span is consistent */
+  .whimsy-headline {
+    font-size: var(--section-h2);
+    font-weight: 500;
+    line-height: 1.1; letter-spacing: -0.02em;
+    margin: 0 0 24px; max-width: 14ch;
+  }
+  .whimsy-headline .bold { font-family: "Instrument Sans"; font-weight: 500; }
+  .whimsy-headline .ital { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
+  .whimsy-body {
+    font-size: 16px; line-height: 1.55; color: var(--ink-soft);
+    max-width: 48ch; margin: 0 0 32px;
+    min-height: 8.5em;
+    transition: opacity .35s ease;
+  }
+  .chip-row {
+    display: flex; gap: 12px; margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    --c: var(--bg-2);
+    display: flex; flex-direction: column;
+    width: 78px; padding: 8px 10px;
+    border: 1px solid var(--rule); border-radius: 8px;
+    background: var(--bg);
+    text-align: left;
+    transition: transform .3s cubic-bezier(.7,.05,.2,1), border-color .3s ease, background .3s ease;
+  }
+  .chip:hover { transform: translateY(-2px); }
+  .chip[aria-pressed="true"] {
+    border-color: var(--ink); background: var(--bg-2);
+  }
+  .chip .swatch {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 4px;
+    background: var(--c); margin-bottom: 8px;
+    position: relative; overflow: hidden;
+  }
+  .chip .swatch.rice { background: #f4ecdc; }
+  .chip .swatch.rice::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(var(--ink) 0.7px, transparent 1px);
+    background-size: 5px 5px; opacity: 0.55;
+  }
+  .chip .swatch.tomato { background: #c2562b; }
+  .chip .swatch.tomato::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(0,0,0,.18) 0 14%, transparent 16%),
+      radial-gradient(circle at 65% 65%, rgba(0,0,0,.14) 0 12%, transparent 14%);
+  }
+  .chip .swatch.berry { background: #7a3b5e; }
+  .chip .swatch.berry::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.35) 1px, transparent 2px);
+    background-size: 7px 7px;
+  }
+  .chip .swatch.greens { background: #5e6b3a; }
+  .chip .swatch.greens::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 3px, transparent 3px 6px);
+  }
+  .chip .swatch.amber { background: #d6a55a; }
+  .chip .swatch.amber::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 7px);
+  }
+  /* [#10, #11] xs size + standard tracking */
+  .chip .grp { font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); color: var(--ink-mute); text-transform: uppercase; }
+  .chip .verb { font-family: "Instrument Sans"; font-weight: 600; font-size: 14px; color: var(--ink); margin-top: 2px; }
+  .chip[aria-pressed="true"] .verb { color: var(--accent); }
+
+  /* [#10, #11] sm size + standard tracking */
+  .whimsy-handle {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--bg);
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track);
+    color: var(--ink); width: fit-content;
+    transition: background .25s ease, border-color .25s ease;
+  }
+  .whimsy-handle:hover { background: var(--bg-2); border-color: var(--ink); }
+  .whimsy-handle .arr { color: var(--accent); }
+
+  .pagination-dots {
+    display: flex; gap: 6px; margin-top: 28px;
+  }
+  .pagination-dots i {
+    width: 22px; height: 2px; background: var(--rule); display: block;
+    transition: background .3s ease, transform .3s ease;
+  }
+  .pagination-dots i.on { background: var(--ink); }
+
+  /* Bento — SVG artwork. The background art (Bento_bg.svg, 1024×1024)
+     contains the wooden box, dividers, chopsticks, and placemat — all in
+     one piece. Food cells are absolutely positioned over the bg in
+     percentages of the 1024 canvas, so they scale perfectly with the
+     container at every viewport. */
+  .bento {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+  .bento-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .cell {
+    position: absolute;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    transition: transform .5s cubic-bezier(.7,.05,.2,1), filter .35s ease;
+  }
+  /* Food image fits inside the cell at its natural aspect ratio (contain,
+     no cropping). Each cell is then sized so the contained food appears
+     at the right scale for its compartment — wider/taller than the cell
+     dimensions in one axis is fine, the food just fills the limiting axis.
+     overflow:visible on the cell lets natural overflow show beyond the
+     compartment wall (e.g. greens extending past the divider). */
+  .cell { overflow: visible; }
+  .cell .food {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  /* grp-tags ("01 / STAPLES" etc.) are hidden — the numbered labels feel
+     redundant alongside the chip panel. Only verb-tags remain. */
+  .cell .grp-tag { display: none; }
+  .cell .verb-tag {
+    position: absolute; bottom: 7%; left: 7%;
+    font-family: "Instrument Serif"; font-style: italic; font-size: clamp(12px, 1.2vw, 18px);
+    color: rgba(255,255,255,0.95);
+    /* Soft dark shadow keeps white labels readable on any food colour
+       (e.g. white rice would otherwise hide the "Write" label). */
+    text-shadow: 0 1px 3px rgba(0,0,0,0.55), 0 0 1px rgba(0,0,0,0.4);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .cell.active {
+    z-index: 3;
+    transform: scale(1.05);
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));
+  }
+
+  /* Per-cell positioning (left/top/width/height in % of the 1024 canvas).
+     Tuned to match the compartment cavities drawn into Bento_bg.svg.
+     Easy to tweak: just adjust the four values per cell. */
+  /* Cells aligned to the EXACT compartment positions in Bento_bg.svg
+     (measured via pixel analysis of the bento dark interior).
+     Each cell has the food's natural aspect ratio, so object-fit:contain
+     fills the cell exactly. Each cell fills its compartment WIDTH; foods
+     whose aspect is wider than their compartment slightly overflow
+     vertically (intentional "stuffing" look).
+       Compartments (DOM%):
+         TL 38.09×23.05 (1.65)   TR 31.05×23.05 (1.35)
+         BL 24.21×12.21 (1.98)   BM 20.41×12.21 (1.67)   BR 18.36×12.21 (1.50)
+       Foods aspect: Rice 1.78, E+C 1.33, Salad 1.66, Veggies 1.77, F+C 1.52 */
+  .cell-01 { left: 15.43%; top: 19.97%; width: 38.09%; height: 21.4%; }  /* Rice — fills TL width, 1.65% v gap centered */
+  .cell-02 { left: 54.69%; top: 18.99%; width: 31.05%; height: 23.35%; } /* E+C — fills TR width, 0.3% v overflow */
+  /* Salad lifted UP so its leafy top fits into the rice's bottom-left
+     "jigsaw" gap (created by the rice SVG's scattered grain ellipses). */
+  .cell-03 { left: 17.29%; top: 38%;    width: 24.21%; height: 14.58%; } /* Salad — leaves extend into rice gap */
+  /* Veggies lifted UP, made taller, bottom aligned with sweets bottom (55.50%) */
+  .cell-04 { left: 41.42%; top: 42%;    width: 23.9%;  height: 13.5%; }  /* Veggies — bottom @ 55.5% (= sweets) */
+  .cell-05 { left: 66.11%; top: 43.42%; width: 18.36%; height: 12.08%; } /* F+C — fills BR width */
+
+  /* Sticky-note annotation */
+  .annotation {
+    position: absolute;
+    top: -28px; right: -28px;
+    width: 240px; padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    box-shadow: 0 8px 24px -12px rgba(0,0,0,.25);
+    border-radius: 4px;
+    font-size: 12px; line-height: 1.45;
+    color: var(--ink);
+    transform: rotate(2deg);
+    z-index: 10;
+    transition: opacity .35s ease, transform .45s cubic-bezier(.7,.05,.2,1);
+  }
+  .annotation::before {
+    content: ""; position: absolute; top: -6px; left: 16px;
+    width: 12px; height: 12px; background: var(--accent); border-radius: 50%;
+    transform: rotate(-2deg);
+  }
+  .annotation .head { font-weight: 600; margin-bottom: 6px; }
+  .annotation .handle { display: block; margin-top: 8px; font-family: "JetBrains Mono"; font-size: 10px; color: var(--ink-mute); letter-spacing: 0.05em; }
+  .annotation .arr {
+    position: absolute; top: 12px; right: 12px;
+    width: 14px; height: 14px; color: var(--accent);
+  }
+
+  /* Chopsticks live inside Bento_bg.svg — no separate CSS needed. */
+
+  /* ---------- Say hello ----------
+     --hello-big-fs is the single source of truth for the heading's
+     font-size. `.hello .big` and `.email-btn`'s overlap lift both
+     derive from it, so they stay in lockstep at every viewport.
+
+     Font-size is bounded by BOTH width (14vw) AND height (22vh) so the
+     heading can't blow out the section on short / wide windows.
+
+     Lift formula:
+       lift = -0.925 × F - 54px
+     Derivation: pill_bottom should land at heading_top + 0.125 × F
+     (top quarter of the ascender stem of h/l/l). Subtract pill height
+     (~54px) for pill_top. Subtract heading line-box (1.05 × F) for
+     margin from heading_bottom. Gives the formula above. */
+  .hello {
+    /* Two independent constraints — no nested min() inside clamp() so the
+       value is unambiguous in every browser. height-clamp keeps short windows
+       from blowing out, width-clamp keeps the heading from getting cartoonish. */
+    --hello-big-fs: clamp(72px, 14vw, 220px);
+    --hello-big-fs-h: clamp(72px, 22vh, 220px);
+    --hello-big-fs-final: min(var(--hello-big-fs), var(--hello-big-fs-h));
+    background: var(--bg);
+    display: grid; grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100svh;
+    min-height: 620px;
+    padding: 96px 36px 0;
+    overflow: hidden;
+  }
+  .hello > * { min-width: 0; }
+  /* Stage pinned to the upper third so the heading + pill cluster sits high,
+     leaving generous room for the prominent links row below.
+     position:relative is the anchor for the absolutely-positioned email pill. */
+  .hello .stage {
+    align-self: start;
+    text-align: center;
+    margin-top: 6vh;
+    /* position:relative is the anchor for the absolutely-positioned pill.
+       The negative `top` on .email-btn lifts it above the heading; the
+       section's own top-padding (96px) gives it room to do so without
+       being clipped. */
+    position: relative;
+  }
+  .hello-links {
+    align-self: end;
+    text-align: center;
+    padding-bottom: 36px;
+  }
+  .hello-links-kicker {
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 18px;
+  }
+  .hello-links-row {
+    display: inline-flex; align-items: center; gap: 14px;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .hello-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "JetBrains Mono"; font-size: var(--mono-md); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink); border: 1px solid var(--ink); border-radius: 999px;
+    padding: 10px 20px;
+    position: relative; overflow: hidden;
+    transition: color .45s ease;
+  }
+  .hello-link::before {
+    content: ""; position: absolute; inset: 0; background: var(--ink);
+    transform: translateY(101%); transition: transform .55s cubic-bezier(.7,.05,.2,1);
+  }
+  .hello-link:hover { color: var(--bg); }
+  .hello-link:hover::before { transform: translateY(0); }
+  .hello-link > * { position: relative; z-index: 1; }
+  /* [#11] Standard tracking */
+  .hello .kicker {
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 32px;
+  }
+  /* [#9] Echo the hero scale so opener and closer bookend each other.
+     Heading and pill BOTH derive from --hello-big-fs-final so they
+     scale in lockstep at every viewport. */
+  .hello .big {
+    font-family: "Instrument Serif"; font-style: italic;
+    font-size: var(--hello-big-fs-final);
+    font-weight: 400;
+    line-height: 1.05; letter-spacing: -0.03em;
+    margin: 0;
+    position: relative;
+  }
+  .hello .big .sans { font-family: "Instrument Sans"; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
+  /* [#10] --mono-md for interactive controls
+     Aesthetic overlap: pill cuts through the top ~25% of the ascender
+     stems of h, l, l in "say hello." while s/a/y/e/o stay fully visible.
+
+     The pill is positioned absolutely INSIDE .hello .big (the heading
+     itself) — this is the only positioning approach that gives identical
+     results across browsers because there's no flow math involved.
+
+     Geometry — based on the heading's OWN bounding box (1.05 × F tall),
+     not on theoretical font metrics. Instrument Serif italic positions
+     its visible glyphs near the BOTTOM of the line-box (because the .word
+     spans use vertical-align: bottom), so the visible ascender top sits
+     at roughly heading_top + 0.43 × F empirically — far below where a
+     pure font-metric model would predict.
+
+     Target: the pill's BOTTOM edge (not its center) lands at the
+     "red-line" position — the upper x-height region of the visible
+     glyphs, covering the top ~35% of the heading box. The previous
+     iteration had the pill's *center* at this line, which placed the
+     bottom 27 px (half the pill height) too low.
+
+     Formula derivation:
+       pill_bottom_target  = heading_top + 0.35 × F
+                           (= upper third of the heading bbox, the
+                            red-line position the user marked)
+       pill_top            = pill_bottom_target - pill_height
+                           = heading_top + 0.35 × F - 54 px
+
+     So `top: calc(0.35 × F - 54px)`. At F=137 this is -6 px (pill
+     just above heading), at F=220 it's +23 px (pill dips into the
+     upper portion of the heading). Either way the BOTTOM edge sits
+     at exactly 35% down the heading bbox — same proportion at every
+     viewport, so the design reads identically across browsers. */
+  .email-btn {
+    position: absolute;
+    top: calc(0.35 * var(--hello-big-fs-final) - 54px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 16px 26px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-family: "JetBrains Mono"; font-size: var(--mono-md); letter-spacing: 0.08em;
+    color: var(--ink);
+    background: var(--bg);
+    overflow: hidden;
+    z-index: 2;
+    white-space: nowrap;
+    transition: color .45s ease;
+  }
+  .email-btn:hover { transform: translateX(-50%); }
+  .email-btn::before {
+    content: ""; position: absolute; inset: 0; background: var(--ink);
+    transform: translateY(101%); transition: transform .55s cubic-bezier(.7,.05,.2,1);
+  }
+  .email-btn:hover { color: var(--bg); }
+  .email-btn:hover::before { transform: translateY(0); }
+  .email-btn > * { position: relative; z-index: 1; }
+  .email-btn .copy-state { color: var(--accent); margin-left: 4px; opacity: 0; transition: opacity .3s ease; font-size: 11px; }
+  .email-btn.copied .copy-state { opacity: 1; }
+
+  /* ---------- Marquee footer ---------- */
+  .marquee-wrap {
+    border-top: 1px solid var(--rule);
+    margin-top: 0;
+    overflow: hidden;
+    padding: 12px 0;
+    position: relative;
+  }
+  .marquee {
+    display: flex; gap: 32px;
+    white-space: nowrap;
+    font-family: "Instrument Serif"; font-style: italic;
+    font-size: clamp(14px, 1.8vw, 22px);
+    line-height: 1;
+    will-change: transform;
+  }
+  .marquee .dot {
+    display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); align-self: center; margin: 0 6px;
+    transform: translateY(-0.2em);
+  }
+  .footer {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end;
+    padding: 32px 36px;
+    border-top: 1px solid var(--rule);
+    font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .footer .center { text-align: center; }
+  .footer .right { text-align: right; }
+
+  /* ---------- Reveal helpers ----------
+     IMPORTANT: the [data-split] words/spans intentionally do NOT carry an
+     initial transform: translateY(110%) here. That state is applied by
+     GSAP just before its animation runs (`gsap.set(..., {yPercent: 110})`).
+     If GSAP fails to load (slow CDN, file:// CSP, network issue) the text
+     simply renders at its natural position instead of being painted 110%
+     below its box (which would push it into the marquee on short screens).
+     The `.is-splitting` class is added by JS once GSAP has set the
+     initial state — that's when overflow:hidden + padding kick in. */
+  [data-reveal] { opacity: 0; transform: translateY(28px); }
+  [data-split] .word { display: inline-block; vertical-align: bottom; }
+  [data-split] .word > span { display: inline-block; }
+  [data-split].is-splitting .word { overflow: hidden; padding: 0.06em 0.04em 0.04em 0; }
+  [data-split].split-done .word { overflow: visible; padding: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .nav { padding: 18px 20px; }
+    .nav .center { display: none; }
+    section.full, .hello { padding-left: 20px; padding-right: 20px; }
+    .hero { padding: 0 20px; --hero-vw: 13vw; }
+    .hero-main {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .hero-rule { padding: 0; justify-content: flex-start; }
+    .hero-rule-line {
+      width: 60px; height: 1px; max-height: none;
+    }
+    .hero-rule-line::after {
+      animation: cuedropH 3s cubic-bezier(.6,.05,.2,1) infinite;
+    }
+    @keyframes cuedropH {
+      0%   { transform: translateX(-100%); }
+      60%  { transform: translateX(100%); }
+      100% { transform: translateX(100%); }
+    }
+    .hero-context { padding: 0; max-width: none; }
+
+    .grid-12 { gap: 18px; }
+    .about-portrait { grid-column: 1 / -1; aspect-ratio: 4/3; }
+    .about-text { grid-column: 1 / -1; margin-top: 32px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .currently-meta { grid-template-columns: 1fr; gap: 24px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-header { flex-direction: column; gap: 12px; }
+    .work-desc { flex: none; max-width: none; }
+    .whimsy-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer { grid-template-columns: 1fr; gap: 12px; text-align: left !important; }
+    .footer .center, .footer .right { text-align: left; }
+  }
+
+  /* Loading mask */
+  .boot {
+    position: fixed; inset: 0; background: var(--bg); z-index: 9998;
+    display: grid; place-items: center;
+    transition: opacity .6s ease, visibility .6s;
+  }
+  .boot.gone { opacity: 0; visibility: hidden; }
+  .boot .word {
+    font-family: "Instrument Serif"; font-style: italic;
+    font-size: 64px; color: var(--ink);
+  }
+</style>
+
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wvi04iyfi3");
+</script>
+</head>
+<body>
+  <div class="boot" id="boot"><div class="word">hello.</div></div>
+  <div class="cursor" id="cursor"></div>
+
+  <header class="nav">
+    <div class="mark"><em>Rituparna</em> De</div>
+    <nav class="center">
+      <a href="#about" data-cursor="hover">About</a>
+      <a href="#reflections" data-cursor="hover">Work</a>
+      <a href="#whimsy" data-cursor="hover">Whimsy</a>
+      <a href="#hello" data-cursor="hover">Contact</a>
+    </nav>
+    <div class="right">
+      <a class="nav-resume" href="#" data-cursor="hover"><span>Download Resume ↓</span></a>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero" data-section="00">
+      <div class="hero-top">
+        <span></span>
+        <span>Kolkata / Bangalore — IST · UTC+5:30</span>
+      </div>
+
+      <div class="hero-main" id="hero-main">
+        <div class="hero-headline" id="hero-headline">
+          <div class="hero-row row-1">
+            <span class="h-word italic" data-h>
+              <span class="egg" data-cursor="hover">Curious<span class="egg-underline"></span><span class="egg-label">insatiably so</span></span>
+            </span>
+            <span class="h-thin" data-h>first,</span>
+          </div>
+          <div class="hero-row row-2">
+            <span class="h-thin" data-h>—and</span>
+            <span class="h-word sans" data-h>
+              <span class="egg" data-cursor="hover">Builder<span class="egg-underline"></span><span class="egg-label">of products, processes, and very long Notion docs</span></span>
+            </span>
+            <span class="h-word italic" data-h>
+              <span class="accent">always.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-rule" aria-hidden="true">
+          <span class="hero-rule-line" id="hero-rule-line"></span>
+        </div>
+
+        <aside class="hero-context" id="hero-context">
+          <div class="kicker" data-hc>In brief</div>
+          <p class="bio" data-hc>
+            <em>Product Management</em> professional with <em>5+ years</em> building enterprise IT solutions and platform products at the intersection of <em class="accent">physical operations</em> and <em>digital technology</em>.
+          </p>
+          <div class="meta" data-hc>
+            <span class="dot"></span>
+            <span>Currently · Senior PM · Industrial software</span>
+          </div>
+        </aside>
+      </div>
+
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="full about" id="about" data-section="01">
+      <div class="section-tag" data-reveal>
+        <span class="num">01</span><span class="bar"></span><span>About</span>
+      </div>
+
+      <div class="grid-12 about-grid">
+        <div class="about-portrait" data-reveal>
+          <img class="portrait-img" src="assets/portrait.png" alt="Portrait of Rituparna De" />
+        </div>
+
+        <div class="about-text">
+          <h2 class="lede" data-reveal>
+            Translating ambiguous <em>physical-world</em> problems to intuitive, scalable <em>digital systems</em> 
+          </h2>
+
+          <p class="body" data-reveal>
+               I lead product for SmartShop — a platform used by 3,000+ operators across 9 sites and 3 continents to build and repair turbines that help 
+                generate nearly a quarter of the world’s electricity.
+            <br><br>
+
+                What I enjoy most in this role is translating ambiguity: turning a messy factory-floor workflow, a fragmented process, 
+                or an unspoken operational pain point into software that feels intuitive in the hands of someone busy, skeptical, wearing gloves, wanting to not look at a UI.
+            <br><br>
+
+                My path here has been winding — through 2 years in business intelligence, an MBA, enterprise systems, and years spent close to industrial operations. They all shaped 
+                the way I think about products: good product instinct doesn’t belong to one domain. The same principles that make consumer products feel effortless also matter deeply 
+                in industrial environments where people, data, and machines must work in sync. It's the instinct to identify complexity that does not need to get passed onto a user.
+              <br><br>
+
+                By day, I build systems that simplify industrial workflows by connecting 
+            <span class="egg" data-cursor="hover">machines<span class="egg-underline"></span><span class="egg-label">the ones that hum at 3 a.m.</span></span>,
+            <span class="egg" data-cursor="hover">data<span class="egg-underline"></span><span class="egg-label">it's just stories, really</span></span>, and
+            <span class="egg" data-cursor="hover">people<span class="egg-underline"></span><span class="egg-label">the actually hard part</span></span>
+                          <br><br>
+
+            Outside work, I’m drawn to the quieter side 
+                of systems thinking — writing, collecting observations, following curiosities, and noticing patterns across unlikely places. 
+                Because whether it’s software, stories, or life itself, I’m ultimately
+  interested in the same question: how do you make complicated things feel
+  simple without losing what makes them real?
+          </p>
+        </div>
+
+        <div class="stats" data-reveal>
+          <div class="stat">
+            <div class="k">Currently</div>
+            <div class="v">Staff Product Manager<small>GE Vernova · Industrial software </small></div>
+          </div>
+          <div class="stat">
+            <div class="k">Experience</div>
+            <div class="v">07+ years <small>building 0→1 and 1→n</small></div>
+          </div>
+          <div class="stat">
+            <div class="k">MBA</div>
+            <div class="v">IIM Indore<small>Strategy &amp; Operations</small></div>
+          </div>
+          <div class="stat">
+            <div class="k">B.Tech</div>
+            <div class="v">KGEC<small>Information &amp; Technology</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WORK (writing) ===== -->
+    <section class="full reflections" id="reflections" data-section="02">
+      <div class="section-tag" data-reveal>
+        <span class="num">02</span><span class="bar"></span><span>Work · Writing</span>
+      </div>
+
+      <div class="work-header" data-reveal>
+        <h2>Notes on <em>building</em>, <em>shipping</em>, and <em>the messy in-between</em>.</h2>
+        <p class="work-desc">Mostly written between long factory visits and longer flights home. About a third of these are pinned drafts I'll get to eventually.</p>
+      </div>
+
+      <!-- 3 visible cards; article 04 is queued for the carousel when ready -->
+      <div class="work-grid">
+
+        <a class="work-card" href="https://open.substack.com/pub/rituparnade/p/from-paper-travelers-towards-zero" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
+          <div class="work-card-top">
+            <span class="work-card-category">Field Notes</span>
+            <span class="work-card-arrow">↗</span>
+          </div>
+          <h3 class="work-card-title">From paper travelers towards zero-click traceability on manufacturing shop-floors</h3>
+          <div class="work-card-tags">
+            <span class="tag">Manufacturing IT</span>
+            <span class="tag">Digital Transformation</span>
+          </div>
+          <div class="work-card-image img-tomato">
+            <span class="tex"></span>
+            <span class="work-card-num">01</span>
+          </div>
+        </a>
+
+        <a class="work-card" href="#" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
+          <div class="work-card-top">
+            <span class="work-card-category">Essay</span>
+            <span class="work-card-arrow">↗</span>
+          </div>
+          <h3 class="work-card-title">The quiet UX of the factory floor — designing for hands that aren't free</h3>
+          <div class="work-card-tags">
+            <span class="tag">Industrial UX</span>
+            <span class="tag">Field Research</span>
+          </div>
+          <div class="work-card-image img-rice">
+            <span class="tex"></span>
+            <span class="work-card-num">02</span>
+          </div>
+        </a>
+
+        <a class="work-card" href="#" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
+          <div class="work-card-top">
+            <span class="work-card-category">Essay</span>
+            <span class="work-card-arrow">↗</span>
+          </div>
+          <h3 class="work-card-title">Roadmaps as fiction — writing futures the team will actually live in</h3>
+          <div class="work-card-tags">
+            <span class="tag">Product Craft</span>
+            <span class="tag">Leadership</span>
+          </div>
+          <div class="work-card-image img-ink">
+            <span class="tex"></span>
+            <span class="work-card-num">03</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="more" data-reveal>
+        <span>More uploading soon</span>
+        <span class="right">Subscribe on Substack <span class="blink">→</span></span>
+      </div>
+    </section>
+
+    <!-- ===== WHIMSY ===== -->
+    <section class="full whimsy" id="whimsy" data-section="03">
+      <div class="section-tag" data-reveal>
+        <span class="num">03</span><span class="bar"></span><span>Whimsy · The non-work tray</span>
+      </div>
+
+      <div class="whimsy-grid">
+        <div class="whimsy-left">
+          <h2 class="whimsy-headline" data-reveal>
+            <span class="bold">Serial</span> <span class="ital">scribbler,</span><br />
+            <span class="bold">Trinket</span> <span class="ital">collector.</span>
+          </h2>
+          <p class="whimsy-body" data-reveal>
+            As I walk-through life following crumbs — </em>a broken workflow</em> on a factory floor, a messy dataset with no significant conclusion, a half-formed argument with a friend 
+            (a human? a bird? an LLM or my own mind) - What unsettles me is rarely the thing itself, but the shape it belongs to. So I collect. I scribble. I connect ideas that 
+            don’t obviously belong together until the picture holds.
+
+<br /><br />Alongside is a bento of those pursuits — Some nourish curiosity, some sharpen perspective, some simply make life feel more alive.
+
+<br /><br />Together, they help me make the complicated feel simple without sanding away what makes it real.
+          </p>
+
+          <div class="chip-row" role="tablist" aria-label="Compartments" id="chip-row"></div>
+
+          <p class="whimsy-body" id="whimsy-sub" style="min-height: 0; margin-bottom: 16px; font-size: 14px; max-width: 42ch;"></p>
+
+          <a class="whimsy-handle" id="whimsy-link" href="#" target="_blank" rel="noreferrer" data-cursor="hover">
+            <span id="whimsy-link-label"></span>
+            <span class="arr">↗</span>
+          </a>
+
+          <div class="pagination-dots" aria-hidden="true" id="pagination-dots"></div>
+        </div>
+
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; min-height: 0;">
+          <div class="bento" id="bento" data-reveal>
+            <img class="bento-bg" src="assets/bento/Bento_bg.svg" alt="" aria-hidden="true">
+            <button class="cell cell-01" type="button" data-i="0" data-cursor="hover" aria-label="Staples — Write">
+              <img class="food" src="assets/bento/Rice2_default.svg" data-default="assets/bento/Rice2_default.svg" data-hover="assets/bento/Rice2_hover.svg" alt="">
+              <span class="grp-tag">01 / Staples</span>
+              <span class="verb-tag">Write</span>
+            </button>
+            <button class="cell cell-02" type="button" data-i="1" data-cursor="hover" aria-label="Mains — Build">
+              <img class="food" src="assets/bento/Egg+Chicken_default.svg" data-default="assets/bento/Egg+Chicken_default.svg" data-hover="assets/bento/Egg+Chicken_hover.svg" alt="">
+              <span class="grp-tag">05 / Mains</span>
+              <span class="verb-tag">Build</span>
+            </button>
+            <button class="cell cell-03" type="button" data-i="2" data-cursor="hover" aria-label="Sides — Read">
+              <img class="food" src="assets/bento/Salad_default.svg" data-default="assets/bento/Salad_default.svg" data-hover="assets/bento/Salad_hover.svg" alt="">
+              <span class="grp-tag">02 / Sides</span>
+              <span class="verb-tag">Read</span>
+            </button>
+            <button class="cell cell-04" type="button" data-i="3" data-cursor="hover" aria-label="Greens — Wander">
+              <img class="food" src="assets/bento/Veggies_default.svg" data-default="assets/bento/Veggies_default.svg" data-hover="assets/bento/Veggies_hover.svg" alt="">
+              <span class="grp-tag">04 / Greens</span>
+              <span class="verb-tag">Wander</span>
+            </button>
+            <button class="cell cell-05" type="button" data-i="4" data-cursor="hover" aria-label="Sweets — Collect">
+              <img class="food" src="assets/bento/Fruits+Chocolate_default.svg" data-default="assets/bento/Fruits+Chocolate_default.svg" data-hover="assets/bento/Fruits+Chocolate_hover.svg" alt="">
+              <span class="grp-tag">03 / Sweets</span>
+              <span class="verb-tag">Collect</span>
+            </button>
+
+            <div class="annotation" id="annotation">
+              <div class="head" id="annotation-head"></div>
+              <div id="annotation-sub"></div>
+              <span class="handle" id="annotation-handle"></span>
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 19L19 5M19 5H8M19 5v11" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SAY HELLO ===== -->
+    <section class="hello" id="hello" data-section="04">
+      <div class="stage">
+        <h2 class="big" data-split>
+          say <span class="sans">hello</span><span style="color: var(--accent);">.</span>
+        </h2>
+        <button class="email-btn" id="email-btn" data-cursor="hover">
+          <span>rituparna.de123@gmail.com</span>
+          <span aria-hidden>·</span>
+          <span id="email-btn-action">Copy</span>
+          <span class="copy-state">↩</span>
+        </button>
+      </div>
+
+      <div class="hello-links" data-reveal>
+        <div class="hello-links-kicker">Or find me on</div>
+        <div class="hello-links-row">
+          <a class="hello-link" href="#" data-cursor="hover"><span>Resume ↓</span></a>
+          <a class="hello-link" href="https://www.linkedin.com/in/rituparnade" target="_blank" rel="noreferrer" data-cursor="hover"><span>LinkedIn ↗</span></a>
+          <a class="hello-link" href="https://rituparnade.substack.com" target="_blank" rel="noreferrer" data-cursor="hover"><span>Substack ↗</span></a>
+        </div>
+      </div>
+
+      <div>
+        <div class="marquee-wrap">
+          <div class="marquee" id="marquee"></div>
+        </div>
+        <div class="footer">
+          <span>© 2026 — Designed &amp; built by Ritu</span>
+          <span class="center">Designed by Ritu, Built with Claude</span>
+          <span class="right"><a href="#hero" data-cursor="hover">Back to top ↑</a></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Smooth scroll + animation -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+  /* ===== Whimsy compartment state ===== */
+  const COMPARTMENTS = [
+    {
+      n: "01", group: "Staples", verb: "Write", swatch: "rice",
+      body: "Thinking out loud about products, systems, and the small art of building things that win. Long-form when an idea won't fit a tweet.",
+      link: { label: "@rituparnade.substack.com", href: "https://rituparnade.substack.com" },
+      note: { head: "This site started as a footnote.", sub: "Drafts live here first. Sundays only." },
+    },
+    /* index 1 → cell-02 (top-right): Mains */
+    {
+      n: "05", group: "Mains", verb: "Build", swatch: "amber",
+      body: "Side projects nobody asked for. A weather dashboard for my balcony. A Notion template I'll never publish. This site. The ones that teach the most.",
+      link: { label: "github.com/rituparnade", href: "https://github.com/rituparnade" },
+      note: { head: "Done is a feature.", sub: "Ship the first draft." },
+    },
+    /* index 2 → cell-03 (bot-left): Sides */
+    {
+      n: "02", group: "Sides", verb: "Read", swatch: "tomato",
+      body: "Building blocks. I read to relish and to build perspectives — fiction for texture, non-fiction for furniture. Annotations spill into Notion.",
+      link: { label: "@instagram.com/sideofbooks101", href: "https://instagram.com/sideofbooks101" },
+      note: { head: "Currently: Range, How to Take Smart Notes.", sub: "Margin notes welcome." },
+    },
+    /* index 3 → cell-04 (bot-mid): Greens — unchanged */
+    {
+      n: "04", group: "Greens", verb: "Wander", swatch: "greens",
+      body: "Sundays in unfamiliar neighbourhoods. Long walks where the goal is to come home with one good photograph and nothing else — the quietest kind of research.",
+      link: { label: "35mm · mostly Kolkata", href: "#" },
+      note: { head: "Walk first, name later.", sub: "Best ideas arrive uninvited." },
+    },
+    /* index 4 → cell-05 (bot-right): Sweets */
+    {
+      n: "03", group: "Sweets", verb: "Collect", swatch: "berry",
+      body: "Trinkets with stories. Postcards, paper tickets, hotel keys, the small dense objects that don't fit a system but always make the cut on a moving day.",
+      link: { label: "shelf of small evidence", href: "#" },
+      note: { head: "One drawer. Strictly.", sub: "Curation by editing." },
+    },
+  ];
+
+  let active = 0;
+
+  function renderChips() {
+    const row = document.getElementById("chip-row");
+    row.innerHTML = "";
+    COMPARTMENTS.forEach((k, j) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-pressed", String(j === active));
+      btn.className = "chip";
+      btn.setAttribute("data-cursor", "hover");
+      btn.innerHTML =
+        '<span class="swatch ' + k.swatch + '"></span>' +
+        '<span class="grp">' + k.n + '/ ' + k.group.toUpperCase() + '</span>' +
+        '<span class="verb">' + k.verb + '</span>';
+      btn.addEventListener("click", () => setActive(j));
+      row.appendChild(btn);
+    });
+  }
+
+  function renderDots() {
+    const dots = document.getElementById("pagination-dots");
+    dots.innerHTML = "";
+    COMPARTMENTS.forEach((_, j) => {
+      const i = document.createElement("i");
+      if (j === active) i.className = "on";
+      dots.appendChild(i);
+    });
+  }
+
+  function setActive(j) {
+    active = j;
+    const c = COMPARTMENTS[j];
+    // chips
+    document.querySelectorAll("#chip-row .chip").forEach((el, k) => {
+      el.setAttribute("aria-pressed", String(k === j));
+    });
+    // dots
+    document.querySelectorAll("#pagination-dots i").forEach((el, k) => {
+      el.className = k === j ? "on" : "";
+    });
+    // body
+    document.getElementById("whimsy-sub").textContent = c.body;
+    // link
+    const link = document.getElementById("whimsy-link");
+    link.href = c.link.href;
+    document.getElementById("whimsy-link-label").textContent = c.link.label;
+    // bento active state — toggle .active AND swap the food image to its
+    // hover variant for the active cell (instant swap, MVP). Other cells
+    // reset to their default variant.
+    document.querySelectorAll("#bento .cell").forEach((el, k) => {
+      const isActive = k === j;
+      el.classList.toggle("active", isActive);
+      const food = el.querySelector(".food");
+      if (food) {
+        const next = isActive ? food.dataset.hover : food.dataset.default;
+        if (next && food.getAttribute("src") !== next) food.setAttribute("src", next);
+      }
+    });
+    // annotation
+    document.getElementById("annotation-head").textContent = c.note.head;
+    document.getElementById("annotation-sub").textContent = c.note.sub;
+    document.getElementById("annotation-handle").textContent = c.link.label;
+  }
+
+  function bindBentoHover() {
+    document.querySelectorAll("#bento .cell").forEach((el, k) => {
+      el.addEventListener("mouseenter", () => setActive(k));
+    });
+  }
+
+  function buildMarquee() {
+    const m = document.getElementById("marquee");
+    const groupHTML =
+      '<span>Simplicity</span>' +
+      '<span class="dot"></span>' +
+      '<span>Complicatedness</span>' +
+      '<span class="dot"></span>' +
+      '<span>&amp; Caprice</span>' +
+      '<span class="dot"></span>';
+    let html = "";
+    // Build twice the visual content so a -50% xPercent loop is seamless.
+    for (let i = 0; i < 12; i++) html += groupHTML;
+    m.innerHTML = html;
+  }
+
+  function wireEmailCopy() {
+    const btn = document.getElementById("email-btn");
+    const action = document.getElementById("email-btn-action");
+    const email = "rituparna.de123@gmail.com";
+    btn.addEventListener("click", () => {
+      navigator.clipboard?.writeText(email);
+      btn.classList.add("copied");
+      action.textContent = "Copied";
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        action.textContent = "Copy";
+      }, 1600);
+    });
+  }
+
+  // Initialise static content before load animations kick in
+  renderChips();
+  renderDots();
+  setActive(0);
+  buildMarquee();
+  wireEmailCopy();
+
+  /* ===== Scroll & choreography ===== */
+  window.addEventListener("load", () => {
+    // Boot fade — cursor fades in 100ms before boot starts fading so both dots
+    // overlap at the same position: the period dissolves as the cursor materialises.
+    setTimeout(() => {
+      const cur = document.getElementById("cursor");
+      if (cur) cur.style.opacity = "1";
+    }, 250);
+    setTimeout(() => {
+      document.getElementById("boot")?.classList.add("gone");
+    }, 350);
+
+    // Lenis smooth scroll
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false,
+    });
+    window.__lenis = lenis;
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Anchor scrolling via Lenis
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href");
+        if (id && id.length > 1) {
+          const el = document.querySelector(id);
+          if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: 0, duration: 1.4 }); }
+        }
+      });
+    });
+
+    // ---- Section snap (directional, full-section) ----
+    // Desktop: every wheel tick / arrow key / page-key advances exactly one
+    // section in the gesture's direction. A lock holds during the snap so a
+    // flick or held key doesn't skip multiple sections.
+    // Mobile / coarse pointer: skipped entirely so short viewports can scroll
+    // freely past sections that overflow the screen.
+    const isDesktop = () =>
+      window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)").matches;
+    const getSnapTargets = () => Array.from(document.querySelectorAll(
+      "section.hero, section.full, section.hello"
+    ));
+
+    let snapLock = false;
+    const SNAP_DURATION = 0.85;
+    const LOCK_BUFFER_MS = 120;
+    // Trackpads emit a stream of small wheel events per swipe — hold this
+    // gate open until the stream goes quiet so one swipe = one section.
+    let wheelQuietTimer = null;
+    let wheelStreamActive = false;
+
+    const closestIdx = () => {
+      const y = window.scrollY + 1; // bias slightly forward to avoid boundary flicker
+      const targets = getSnapTargets();
+      let best = 0, minD = Infinity;
+      targets.forEach((s, i) => {
+        const d = Math.abs(s.offsetTop - y);
+        if (d < minD) { minD = d; best = i; }
+      });
+      return best;
+    };
+
+    const gotoIdx = (i) => {
+      const targets = getSnapTargets();
+      const j = Math.max(0, Math.min(targets.length - 1, i));
+      snapLock = true;
+      // Safety net: if onComplete never fires (e.g., lenis short-circuits when
+      // target equals current position), release the lock anyway so the page
+      // doesn't get stuck in a snapLock=true state.
+      const safetyRelease = setTimeout(() => {
+        snapLock = false;
+      }, SNAP_DURATION * 1000 + 250);
+      lenis.scrollTo(targets[j], {
+        duration: SNAP_DURATION,
+        easing: (x) => 1 - Math.pow(1 - x, 3),
+        onComplete: () => {
+          clearTimeout(safetyRelease);
+          setTimeout(() => { snapLock = false; }, LOCK_BUFFER_MS);
+        },
+      });
+    };
+
+    const step = (dir) => {
+      if (snapLock) return;
+      const targets = getSnapTargets();
+      const cur = closestIdx();
+      const next = Math.max(0, Math.min(targets.length - 1, cur + dir));
+      // No-op when already at the boundary section — calling scrollTo to the
+      // current position would short-circuit lenis and leak snapLock=true.
+      if (next === cur) return;
+      gotoIdx(next);
+    };
+
+    // Wheel — intercept and translate to section steps on desktop.
+    window.addEventListener("wheel", (e) => {
+      if (!isDesktop()) return;
+      e.preventDefault();
+      if (snapLock || wheelStreamActive) {
+        // Refresh quiet timer so a continuous trackpad swipe stays gated.
+        clearTimeout(wheelQuietTimer);
+        wheelQuietTimer = setTimeout(() => { wheelStreamActive = false; }, 140);
+        return;
+      }
+      if (Math.abs(e.deltaY) < 4) return;
+      wheelStreamActive = true;
+      clearTimeout(wheelQuietTimer);
+      wheelQuietTimer = setTimeout(() => { wheelStreamActive = false; }, 140);
+      step(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    // Keyboard — full-section navigation on desktop.
+    window.addEventListener("keydown", (e) => {
+      if (!isDesktop()) return;
+      // Don't hijack typing in inputs / contenteditable.
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      let handled = true;
+      switch (e.code) {
+        case "ArrowDown":
+        case "PageDown":
+          step(1); break;
+        case "ArrowUp":
+        case "PageUp":
+          step(-1); break;
+        case "Space":
+          step(e.shiftKey ? -1 : 1); break;
+        case "Home":
+          gotoIdx(0); break;
+        case "End":
+          gotoIdx(getSnapTargets().length - 1); break;
+        default:
+          handled = false;
+      }
+      if (handled) e.preventDefault();
+    });
+
+    // ---- HERO entrance ----
+    const heroWords = document.querySelectorAll('#hero-headline [data-h]');
+    gsap.set(heroWords, { yPercent: 110, opacity: 0 });
+    gsap.to(heroWords, {
+      yPercent: 0, opacity: 1,
+      duration: 1.2,
+      ease: "expo.out",
+      stagger: 0.08,
+      delay: 0.4,
+    });
+
+    // Vertical rule draws downward — transformOrigin: top so it drips in
+    gsap.fromTo("#hero-rule-line",
+      { scaleY: 0, transformOrigin: "top center" },
+      { scaleY: 1, duration: 1.4, ease: "expo.out", delay: 0.7 }
+    );
+
+    // Bio block fades up after the headline finishes
+    const heroBioBits = document.querySelectorAll('#hero-context [data-hc]');
+    gsap.set(heroBioBits, { y: 18, opacity: 0 });
+    gsap.to(heroBioBits, {
+      y: 0, opacity: 1,
+      duration: 1.0, ease: "expo.out",
+      stagger: 0.12, delay: 1.15,
+    });
+
+    // Hero parallax on scroll — whole middle row moves together
+    gsap.to("#hero-main", {
+      yPercent: -18,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+    gsap.to("#hero-main", {
+      opacity: 0.15,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#hero",
+        start: "top top",
+        end: "bottom 30%",
+        scrub: true,
+      },
+    });
+
+    // ---- generic reveal ----
+    // start: "top 95%" — fires when the element's top is 5% into the viewport
+    // from the bottom. The previous "top 85%" missed elements that sit at the
+    // bottom of a 100svh section (e.g. the About stats row at ~88% down the
+    // viewport when the section snaps in), leaving them stuck at opacity:0
+    // until the user scrolled past and back.
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 32 },
+        {
+          opacity: 1, y: 0, duration: 1.1, ease: "expo.out",
+          scrollTrigger: { trigger: el, start: "top 95%" },
+        }
+      );
+    });
+
+    // ---- split (per-word) ----
+    document.querySelectorAll("[data-split]").forEach((el) => {
+      const wrap = (node) => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else if (part.length) {
+              const w = document.createElement("span");
+              w.className = "word";
+              const inner = document.createElement("span");
+              inner.textContent = part;
+              w.appendChild(inner);
+              frag.appendChild(w);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1 && !node.classList?.contains("word")) {
+          Array.from(node.childNodes).forEach(wrap);
+        }
+      };
+      Array.from(el.childNodes).forEach(wrap);
+
+      const inners = el.querySelectorAll(".word > span");
+      // Apply initial state via GSAP+class so it only takes effect if GSAP
+      // is alive. CSS no longer carries translateY(110%), so a failed/late
+      // GSAP load won't leave the text painted under the marquee.
+      el.classList.add("is-splitting");
+      gsap.set(inners, { yPercent: 110 });
+      gsap.fromTo(inners,
+        { yPercent: 110 },
+        {
+          yPercent: 0,
+          duration: 1.1,
+          ease: "expo.out",
+          stagger: 0.025,
+          scrollTrigger: { trigger: el, start: "top 95%" },
+          onComplete: () => el.classList.add("split-done"),
+        }
+      );
+    });
+
+    // ---- Section tags slide in ----
+    gsap.utils.toArray(".section-tag").forEach((tag) => {
+      const bar = tag.querySelector(".bar");
+      if (bar) {
+        gsap.fromTo(bar, { scaleX: 0, transformOrigin: "left" },
+          { scaleX: 1, duration: 1.1, ease: "expo.out",
+            scrollTrigger: { trigger: tag, start: "top 95%" } });
+      }
+    });
+
+    // ---- Marquee loop ----
+    const marquee = document.getElementById("marquee");
+    if (marquee) {
+      const tl = gsap.to(marquee, {
+        xPercent: -50,
+        duration: 40,
+        ease: "none",
+        repeat: -1,
+      });
+      marquee.parentElement.addEventListener("mouseenter", () => tl.timeScale(0.2));
+      marquee.parentElement.addEventListener("mouseleave", () => tl.timeScale(1));
+    }
+
+    // ---- Custom cursor ----
+    const cursor = document.getElementById("cursor");
+
+    // Start the cursor dot at the exact pixel position of the "." in "hello."
+    // so it materialises there as the boot screen dissolves.
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    const bootWord = document.querySelector(".boot .word");
+    if (bootWord?.firstChild?.nodeType === Node.TEXT_NODE) {
+      const range = document.createRange();
+      const text = bootWord.firstChild.textContent;          // "hello."
+      range.setStart(bootWord.firstChild, text.length - 1); // start of "."
+      range.setEnd(bootWord.firstChild, text.length);        // end of "."
+      const rect = range.getBoundingClientRect();
+      mx = rect.left + rect.width / 2;
+      my = rect.top  + rect.height / 2;
+    }
+    let cx = mx, cy = my;
+    window.addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
+    function tick() {
+      cx += (mx - cx) * 0.22;
+      cy += (my - cy) * 0.22;
+      if (cursor) cursor.style.transform = "translate(" + cx + "px, " + cy + "px) translate(-50%, -50%)";
+      requestAnimationFrame(tick);
+    }
+    tick();
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target.closest("[data-cursor]");
+      cursor?.classList.remove("is-hover", "is-text");
+      if (!t) return;
+      const kind = t.getAttribute("data-cursor");
+      if (kind === "hover") cursor?.classList.add("is-hover");
+      if (kind === "text")  cursor?.classList.add("is-text");
+    });
+
+    // Wire bento hover after content is in
+    bindBentoHover();
+
+    // ScrollTrigger refresh after fonts load (initial calibration)
+    document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+    // Second refresh after the boot screen has fully faded (600ms transition
+    // + 350ms delay before fade starts = ~1000ms). Without this, the initial
+    // calibration can happen against the layout *behind* the boot screen, so
+    // triggers for elements near the bottom of the first visible section
+    // (e.g. the About stats row) never fire on first load.
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+      // Defensive sweep: rescue any one-shot reveal/split that's in view but
+      // somehow still at progress 0. IMPORTANT: only touch [data-reveal] and
+      // [data-split] triggers — never scrub/parallax ones, or we'd snap them
+      // to their end state (e.g. fading the hero headline to opacity 0.15
+      // before the user scrolls).
+      ScrollTrigger.getAll().forEach(st => {
+        const trig = st.trigger;
+        if (!trig) return;
+        if (!trig.hasAttribute("data-reveal") && !trig.hasAttribute("data-split")) return;
+        if (trig.getBoundingClientRect().top < window.innerHeight && !st.isActive && st.progress === 0) {
+          st.animation?.progress(1);
+        }
+      });
+    }, 1100);
+  });
+  </script>
+</body>
+</html>
