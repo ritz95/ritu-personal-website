@@ -2,13 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Rituparna De — Curious first, Builder always</title>
-<meta name="description" content="Rituparna De — Senior PM shaping how machines, data and people meet on the factory floor." />
+<meta name="description" content="Rituparna De — Staff Product Manager shaping how machines, data and people meet on the factory floor." />
+<!-- Favicon: SVG for modern engines; PNG + .ico fallbacks because Safari
+     (macOS and iOS) does not render SVG favicons at all. /favicon.ico also
+     answers the blind /favicon.ico request some agents make. -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+<!-- Social link previews (LinkedIn/Twitter/WhatsApp). NOTE: og:url and
+     og:image must be ABSOLUTE URLs — update the domain if it changes. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Rituparna De — Curious first, Builder always" />
+<meta property="og:description" content="Staff Product Manager shaping how machines, data and people meet on the factory floor." />
+<meta property="og:url" content="https://ritu-personal-website.vercel.app/" />
+<meta property="og:image" content="https://ritu-personal-website.vercel.app/assets/portrait.webp" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Rituparna De — Curious first, Builder always" />
+<meta name="twitter:description" content="Staff Product Manager shaping how machines, data and people meet on the factory floor." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <style>
   :root {
@@ -19,6 +37,25 @@
     --ink-mute:  #6f6757;
     --rule:      #d8cfbb;
     --accent:    #c2562b;
+    /* Night chapter — the Work section's deep-ink passage. Cream is the
+       page paper, reused as type on dark so the two chapters feel like
+       two sides of the same sheet. */
+    --night:     #1b1712;
+    --night-2:   #262019;
+    --cream:     #f3eee4;
+    --cream-soft: rgba(243, 238, 228, 0.62);
+    --cream-mute: rgba(243, 238, 228, 0.42);
+    --night-rule: rgba(243, 238, 228, 0.16);
+    /* Secondary accents lifted from the bento illustrations — used in
+       tiny doses (tape, tags) so every colour on the page traces back
+       to the food art. */
+    --olive:     #5e6b3a;
+    --plum:      #7a3b5e;
+    --amber:     #d6a55a;
+    /* Darker accent for SMALL text (labels, numbers, inline emphasis) —
+       #c2562b is only 3.9:1 on --bg, below the 4.5:1 AA floor for body-size
+       type. Keep --accent for graphics and display-size text (3:1 applies). */
+    --accent-text: #a5461d;
     --accent-2:  oklch(0.62 0.13 38);
     --hero-vw:   14vw;
 
@@ -29,7 +66,7 @@
     --mono-track: 0.16em; /* [#11] single tracking token */
 
     /* [#8] Shared section-intro H2 size */
-    --section-h2: clamp(32px, 3.4vw, 52px);
+    --section-h2: clamp(34px, 3.8vw, 58px);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
@@ -50,13 +87,106 @@
     body { cursor: auto; }
     .cursor { display: none !important; }
   }
-  .serif { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; }
+  .serif { font-family: "Fraunces", "Times New Roman", serif; font-weight: 400; font-optical-sizing: auto; }
   .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .hand  { font-family: "Caveat", cursive; font-weight: 400; }
   ::selection { background: var(--accent); color: var(--bg); }
+
+  /* Fraunces reads best with its optical-size axis live everywhere. */
+  h1, h2, h3, .serif { font-optical-sizing: auto; }
+
+  /* ---------- Paper grain ----------
+     One fixed, near-invisible noise layer unifies every section — the same
+     paper the bento illustrations were "painted" on. pointer-events: none
+     and 3.5% opacity keep it a texture, never a screen. */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    z-index: 9990;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    mix-blend-mode: multiply;
+  }
+
+  /* ---------- Scribble motif ----------
+     Hand-drawn SVG strokes (circle around "always.", underline under
+     "hello", the scroll-cue arrow). Drawn via stroke-dashoffset by GSAP;
+     without JS they simply render complete. */
+  .scribble path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Ghost chapter numerals ----------
+     Outline Fraunces numerals the height of half the viewport, sitting
+     BEHIND each chapter's content and drifting slower than the scroll
+     (parallax set in JS). They calibrate scale across sections — every
+     chapter shares one enormous, quiet landmark — and read as watermarks
+     on the manuscript, not decoration. */
+  .ghost-num {
+    position: absolute;
+    z-index: 0;
+    font-family: "Fraunces", serif; font-style: italic; font-weight: 400;
+    font-size: clamp(200px, 44vh, 460px);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(22, 20, 15, 0.10);
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+  .ghost-num.right { right: -1vw; top: 4%; }
+  .ghost-num.left  { left: -1vw; bottom: 2%; }
+  .reflections .ghost-num { -webkit-text-stroke-color: rgba(243, 238, 228, 0.10); }
+  /* Content above the watermark */
+  section.full > *:not(.ghost-num):not(.ghost-img) { position: relative; z-index: 1; }
+  @media (max-width: 900px) {
+    .ghost-num { font-size: clamp(120px, 24vh, 220px); }
+  }
+
+  /* Ghost logo — replaces the "01" text watermark on the About section.
+     Sized to match the text ghost's visual weight; mix-blend-mode: multiply
+     makes the black logo strokes blend into the paper bg as an ink watermark
+     rather than rendering as a white-boxed PNG. */
+  .ghost-img {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    width: clamp(240px, 40vh, 480px);
+    height: auto;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+  }
+  .ghost-img.right { right: -2vw; top: 4%; }
+  .ghost-img.left  { left: -2vw; bottom: 2%; }
+  @media (max-width: 900px) {
+    .ghost-img { width: clamp(140px, 24vh, 260px); }
+  }
+
+  /* ---------- rd monogram ----------
+     The logo (assets/rd-logo.png, black strokes on transparent) is applied
+     as a CSS mask, so the single file can be inked in whatever the context
+     calls for: ink in the nav (cream over the night chapter, via
+     currentColor), ink on the boot screen, terracotta as the footer seal.
+     The About ghost keeps using the raw PNG + multiply blend. */
+  .rd-mark {
+    display: inline-block;
+    background: currentColor;
+    -webkit-mask: url("assets/rd-logo.png") center / contain no-repeat;
+    mask: url("assets/rd-logo.png") center / contain no-repeat;
+  }
 
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: none; }
   @media (pointer: coarse), (hover: none) { button { cursor: pointer; } }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
   /* ---------- Cursor ---------- */
   .cursor {
@@ -87,8 +217,14 @@
     backdrop-filter: blur(12px);
   }
   .nav > * { pointer-events: auto; }
-  .nav .mark { font-family: "Instrument Serif"; font-size: 22px; letter-spacing: 0.01em; }
+  .nav .mark {
+    font-family: "Fraunces"; font-size: 22px; letter-spacing: 0.01em;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
   .nav .mark em { font-style: italic; }
+  /* Monogram beside the wordmark — currentColor keeps it in lockstep with
+     the nav's ink↔cream inversion over the night chapter. */
+  .nav .mark .mark-logo { width: 24px; height: 24px; flex-shrink: 0; }
   .nav .center { display: flex; gap: 28px; font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase; }
   .nav .center a { position: relative; padding: 8px 2px; opacity: .6; color: var(--ink); }
   .nav .center a:hover { opacity: 1; }
@@ -114,11 +250,66 @@
   .nav-resume:hover::before { transform: translateY(0); }
   .nav-resume > * { position: relative; z-index: 1; }
 
+  /* Nav inverts while passing over the night chapter (JS toggles it). */
+  .nav { transition: background .45s ease, color .45s ease; }
+  .nav.over-dark { background: rgba(27, 23, 18, 0.82); color: var(--cream); }
+  .nav.over-dark .center a { color: var(--cream); }
+  .nav.over-dark .center a::after { background: var(--cream); }
+  .nav.over-dark .nav-resume { color: var(--cream); border-color: var(--cream); }
+  .nav.over-dark .nav-resume::before { background: var(--cream); }
+  .nav.over-dark .nav-resume:hover { color: var(--night); }
+  .nav.over-dark .nav-burger .line { background: var(--cream); }
+  .reflections .more .right .blink { color: var(--accent); }
+
+  /* ---------- Mobile menu ---------- */
+  .nav-burger {
+    display: none;
+    width: 44px; height: 44px;
+    flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  }
+  .nav-burger .line {
+    width: 22px; height: 1.5px; background: var(--ink);
+    transition: transform .3s ease;
+  }
+  .nav-burger[aria-expanded="true"] .line:nth-child(1) { transform: translateY(4.25px) rotate(45deg); }
+  .nav-burger[aria-expanded="true"] .line:nth-child(2) { transform: translateY(-4.25px) rotate(-45deg); }
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 49;
+    background: var(--bg);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 96px 20px 48px; gap: 4px;
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu a {
+    font-family: "Fraunces"; font-style: italic;
+    font-size: clamp(32px, 9vw, 44px); line-height: 1.3;
+    color: var(--ink);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .mobile-menu a .num {
+    font-family: "JetBrains Mono"; font-style: normal;
+    font-size: var(--mono-sm); letter-spacing: var(--mono-track);
+    color: var(--accent-text);
+  }
+  .mobile-menu .menu-resume {
+    margin-top: 28px; border-bottom: 0;
+    font-family: "JetBrains Mono"; font-style: normal;
+    font-size: var(--mono-md); letter-spacing: var(--mono-track); text-transform: uppercase;
+    border: 1px solid var(--ink); border-radius: 999px;
+    padding: 12px 20px; width: fit-content;
+  }
+
   /* ---------- Section frame ---------- */
   main { position: relative; }
   section.full {
-    height: 100svh;
-    min-height: 620px;
+    /* min-height (not height) so a section grows to fit content that exceeds
+       the viewport on short / zoomed windows. The page-through snap logic
+       then scrolls within an overflowing section before snapping onward, so
+       nothing is ever clipped out of reach. On tall windows where content
+       fits, the section is exactly one viewport and behaves as a clean slide. */
+    min-height: 100svh;
     padding: 96px 36px 48px;
     position: relative;
     display: flex; flex-direction: column;
@@ -131,19 +322,23 @@
     flex-shrink: 0;
     margin-bottom: 8px;
   }
-  .section-tag .num { color: var(--accent); }
+  .section-tag .num { color: var(--accent-text); }
   .section-tag .bar { width: 36px; height: 1px; background: currentColor; }
 
-  /* ---------- HERO ---------- */
+  /* ---------- HERO — the title page ----------
+     Composition: a diagonal type stack. Line 1 anchors top-left, line 2
+     sweeps toward the right edge, and the foot row (handwritten scroll cue
+     left, bio margin-note right) closes the Z-shaped reading path. The
+     handwritten connectors ("first," / "— and") are the scribbler's voice
+     interrupting the typeset words — the whole personality in one glyph
+     change. */
   .hero {
-    /* Headline scale dialled down from 14vw to 9vw because the headline
-       column is now ~62% of the viewport, not 100%. Visual weight stays
-       roughly equivalent. */
-    --hero-vw: 9vw;
+    --hero-vw: 11.5vw;
     min-height: 100svh;
     display: grid;
-    grid-template-rows: auto 1fr;
-    padding: 0 36px;
+    grid-template-rows: auto 1fr auto;
+    padding: 0 36px 28px;
+    overflow: hidden;
   }
   .hero-top {
     height: 96px; display: flex; align-items: flex-end; justify-content: space-between;
@@ -151,110 +346,110 @@
     font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
     color: var(--ink-mute);
   }
-  .hero-main {
-    /* 2-column split: headline 1.55fr, vertical rule auto, bio 1fr.
-       Roughly 62/38 in usable space — headline keeps the drama, bio
-       reads as a confident sibling, not a margin note. */
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) auto minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 64px);
-    align-items: stretch;
-    min-height: 0;
+  .hero-stage {
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: 0; min-width: 0;
   }
   .hero-headline {
-    align-self: center;
     display: flex; flex-direction: column;
-    padding: 6vh 0;
+    gap: clamp(4px, 1.2vh, 16px);
     line-height: 0.92;
     min-width: 0;
+    margin: 0; font-size: 16px; font-weight: 400;
   }
   .hero-row {
-    display: flex; align-items: baseline; gap: clamp(16px, 2vw, 36px);
+    display: flex; align-items: baseline; gap: clamp(14px, 1.8vw, 32px);
     flex-wrap: wrap;
   }
-  .hero-row.row-2 { justify-content: flex-end; }
+  /* The diagonal: line 2 pushes right, echoing a signature trailing off
+     the page. */
+  .hero-row.row-2 { justify-content: flex-end; padding-right: clamp(0px, 4vw, 90px); }
   .h-word {
-    font-size: clamp(72px, var(--hero-vw, 14vw), 220px);
+    font-size: clamp(64px, var(--hero-vw, 11.5vw), 230px);
     letter-spacing: -0.03em;
     line-height: 0.9;
     display: inline-block;
     will-change: transform, opacity;
   }
-  .h-word.italic { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
+  .h-word.italic { font-family: "Fraunces"; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
   .h-word.sans   { font-family: "Instrument Sans"; font-weight: 500; }
   .h-word .accent { color: var(--accent); }
-  /* [#14] Smaller connector — reads as secondary, not rival to the big words */
+  /* Handwritten connectors — Caveat, tilted slightly, ink-soft so they
+     whisper between the shouting words. */
   .h-thin {
-    font-family: "Instrument Serif"; font-style: italic;
-    font-size: clamp(20px, 2vw, 36px);
-    letter-spacing: -0.01em;
+    font-family: "Caveat", cursive; font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 64px);
+    letter-spacing: 0;
     color: var(--ink-soft);
     align-self: center;
-    transform: translateY(-0.18em);
+    transform: translateY(-0.12em) rotate(-2deg);
   }
-  @keyframes cuedrop { 0% { transform: translateY(-100%); } 60% { transform: translateY(100%); } 100% { transform: translateY(100%); } }
-
-  /* ---------- Hero vertical rule + bio context ----------
-     The rule echoes the scroll-cue line below — same cuedrop drip
-     animation, just tall, running the height of the headline column.
-     It's the visual rhyme that ties the two together. */
-  .hero-rule {
-    align-self: stretch;
-    display: flex; align-items: center; justify-content: center;
-    padding: 8vh 0;
-  }
-  .hero-rule-line {
-    width: 1px; height: 100%; max-height: 520px;
-    background: var(--ink);
-    position: relative; overflow: hidden;
-    transform-origin: top;
-  }
-  .hero-rule-line::after {
-    content: ""; position: absolute; inset: 0; background: var(--bg);
-    transform: translateY(-100%);
-    animation: cuedrop 3s cubic-bezier(.6,.05,.2,1) infinite;
-    animation-delay: 1.4s;
+  /* Scribbled ring around "always." — drawn by GSAP after the words land. */
+  .circled { position: relative; display: inline-block; }
+  .circled .scribble {
+    position: absolute;
+    left: -7%; top: -14%;
+    width: 114%; height: 132%;
+    overflow: visible;
+    pointer-events: none;
   }
 
-  .hero-context {
-    align-self: center;
-    display: flex; flex-direction: column;
-    gap: 22px;
-    padding: 6vh 0;
-    max-width: 36ch;
-    min-width: 0;
+  /* Foot row: handwritten cue (left) ↔ bio margin note (right). */
+  .hero-foot {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 48px;
+    padding-top: 24px;
   }
-  .hero-context .kicker {
-    font-family: "JetBrains Mono"; font-size: var(--mono-sm);
-    letter-spacing: var(--mono-track); text-transform: uppercase;
+  .scroll-cue {
+    display: flex; align-items: center; gap: 14px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(20px, 1.7vw, 27px);
     color: var(--ink-mute);
-    display: flex; align-items: center; gap: 12px;
+    transform: rotate(-2.5deg);
+    flex-shrink: 0;
   }
-  .hero-context .kicker::before {
-    content: ""; width: 24px; height: 1px; background: var(--accent);
+  .scroll-cue .scribble { width: 26px; height: 44px; overflow: visible; }
+  .scroll-cue .scribble path { stroke: var(--ink-mute); stroke-width: 2.5; }
+
+  .hero-margin {
+    display: flex; flex-direction: column;
+    gap: 12px;
+    max-width: 40ch;
+    min-width: 0;
+    text-align: left;
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
   }
-  .hero-context .bio {
+  .hero-margin .aside-note {
+    font-family: "Caveat", cursive;
+    font-size: clamp(19px, 1.5vw, 24px);
+    line-height: 1.15;
+    color: var(--accent-text);
+    margin: 0;
+    transform: rotate(-1deg);
+  }
+  .hero-margin .bio {
     font-family: "Instrument Sans"; font-weight: 400;
-    font-size: clamp(15px, 1.15vw, 19px);
+    font-size: clamp(14px, 1.05vw, 17px);
     line-height: 1.55;
     letter-spacing: -0.005em;
     color: var(--ink);
     margin: 0;
     text-wrap: pretty;
   }
-  .hero-context .bio em {
-    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
+  .hero-margin .bio em {
+    font-family: "Fraunces"; font-style: italic; font-weight: 400;
     color: var(--ink);
   }
-  .hero-context .bio em.accent { color: var(--accent); }
-  .hero-context .meta {
+  .hero-margin .bio em.accent { color: var(--accent-text); }
+  .hero-margin .meta {
     display: flex; align-items: center; gap: 10px;
     font-family: "JetBrains Mono"; font-size: var(--mono-xs);
     letter-spacing: var(--mono-track); text-transform: uppercase;
     color: var(--ink-mute);
     margin-top: 2px;
   }
-  .hero-context .meta .dot {
+  .hero-margin .meta .dot {
     width: 6px; height: 6px; border-radius: 50%;
     background: var(--accent);
     animation: heroPulse 2.4s ease-in-out infinite;
@@ -264,8 +459,19 @@
     50%      { opacity: 0.35; transform: scale(0.7); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-rule-line::after,
-    .hero-context .meta .dot { animation: none; }
+    /* The trailing custom cursor is skipped in JS — restore the native one. */
+    body, button { cursor: auto; }
+    button, a { cursor: pointer; }
+    .cursor { display: none !important; }
+    .hero-margin .meta .dot { animation: none; }
+    /* Whimsy bento + work cards: no scale/lift/fades/tilt — state changes
+       apply instantly, cards sit at their resting angle without motion. */
+    .cell, .cell .food, .whimsy-note, .whimsy-note *, .work-card { transition: none !important; animation: none !important; }
+    .cell.active { transform: none; }
+    /* Mobile menu links animate in from opacity:0 — under reduced motion
+       they must simply be there. Same for the boot-screen monogram. */
+    .mobile-menu a { animation: none !important; opacity: 1 !important; }
+    .boot .boot-logo { animation: none !important; }
   }
 
   /* ---------- Easter egg words ---------- */
@@ -278,11 +484,11 @@
     position: absolute;
     left: 50%;
     bottom: 100%;
-    transform: translate(-50%, 6px);
-    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
-    font-size: clamp(16px, 1.4vw, 22px);
-    letter-spacing: -0.005em;
-    color: var(--accent);
+    transform: translate(-50%, 6px) rotate(-2deg);
+    font-family: "Caveat", cursive; font-weight: 400;
+    font-size: clamp(18px, 1.6vw, 26px);
+    letter-spacing: 0;
+    color: var(--accent-text);
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
@@ -298,7 +504,7 @@
     content: "\201D"; margin-left: 2px;
   }
   .egg:hover .egg-label {
-    opacity: 1; transform: translate(-50%, -6px);
+    opacity: 1; transform: translate(-50%, -6px) rotate(-2deg);
   }
   .egg .egg-underline {
     position: absolute; left: 0; right: 0; bottom: 0.06em; height: 2px; background: var(--accent);
@@ -306,74 +512,128 @@
     transition: transform .55s cubic-bezier(.7,.05,.2,1);
   }
   .egg:hover .egg-underline { transform: scaleX(1); }
+  /* Touch devices have no hover — JS toggles .egg-show on tap instead,
+     revealing the same handwritten caption. */
+  .egg.egg-show .egg-label { opacity: 1; transform: translate(-50%, -6px) rotate(-2deg); }
+  .egg.egg-show .egg-underline { transform: scaleX(1); }
 
-  /* ---------- About / Currently ---------- */
-  .grid-12 {
-    display: grid; grid-template-columns: repeat(12, 1fr);
-    gap: 24px;
+  /* ---------- About — the magazine spread ----------
+     No boxes. One full-width Fraunces lede, then an asymmetric row: a
+     taped, slightly-tilted photograph (the only "object" on the page)
+     against a short column of prose that ends in a handwritten aside and
+     one italic thesis line. Credentials compress into a single colophon
+     rule at the foot — a manuscript's imprint page, not a stats grid. */
+  .about { background: var(--bg); }
+  .about-composition {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column;
     max-width: 1480px; margin: 0 auto; width: 100%;
   }
-  .about { background: var(--bg); }
-  .about-grid {
-    margin-top: 32px;
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
-    /* Explicit rows: row 1 takes all available vertical space (portrait +
-       prose), row 2 (stats) always sits at the bottom of the section.
-       Without this, auto-rows let the prose push stats below 100svh and
-       section overflow:hidden clips them out of view. */
-    grid-template-rows: minmax(0, 1fr) auto;
+  .about .lede {
+    font-family: "Fraunces", serif; font-weight: 400;
+    font-size: clamp(34px, 4.4vw, 74px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 14px 0 clamp(22px, 4vh, 46px);
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+  .about .lede em { font-style: italic; color: var(--accent-text); }
+  .about-row {
+    flex: 1; min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(240px, 350px) minmax(0, 1fr);
+    gap: clamp(36px, 6vw, 110px);
+    align-items: center;
   }
   .about-portrait {
-    grid-column: 1 / span 4;
-    background: var(--bg-2);
-    border: 1px solid var(--rule);
     position: relative;
+    margin: 0;
+    transform: rotate(-2.4deg);
+    align-self: center;
+    /* The photo sits on a paper mat — the same object recipe as the whimsy
+       sticky notes (paper ground, hairline rule, 4px radius, one soft drop)
+       and, at night, the work cards. The page's three "pinned things" now
+       read as one family; only the contents differ. */
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 10px 10px 6px;
+    box-shadow: 0 16px 36px -18px rgba(22, 20, 15, .42);
+  }
+  /* The window crops; the figure stays overflow-visible so the tape can
+     hang past the photo's corners. */
+  .portrait-window {
+    display: block;
     overflow: hidden;
-    height: 100%;
+    border-radius: 2px;
+    aspect-ratio: 3 / 4;
+    background: var(--bg-2);
+    position: relative;
   }
   .about-portrait .portrait-img {
-    /* Fill the placeholder cell — width × full row-1 height — and crop to
-       cover. object-position keeps the face roughly centered for a typical
-       half-body portrait; nudge to "center 30%" if the crop cuts the head. */
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
+    position: absolute; left: 0; top: -6%;
+    width: 100%; height: 112%; /* bleed for the scroll parallax drift */
     object-fit: cover;
     object-position: center 30%;
     display: block;
     user-select: none;
     -webkit-user-drag: none;
   }
+  /* Caption moves off the photo onto the mat's bottom margin — handwritten
+     in the same voice as the sticky notes' quote line (Caveat, terracotta,
+     a degree of tilt), like a polaroid annotated after the fact. */
+  .photo-caption {
+    display: block;
+    font-family: "Caveat", cursive;
+    font-size: 20px; line-height: 1.1;
+    color: var(--accent-text);
+    margin: 9px 4px 3px;
+    transform: rotate(-1deg);
+    pointer-events: none;
+  }
+  .about-portrait .tape {
+    position: absolute; z-index: 3;
+    width: 92px; height: 26px;
+    background: color-mix(in srgb, var(--amber) 72%, transparent);
+    opacity: .6;
+    clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+  }
+  .about-portrait .tape-1 { top: -10px; left: -26px; transform: rotate(-38deg); }
+  .about-portrait .tape-2 { bottom: -8px; right: -28px; transform: rotate(-42deg); }
   .about-text {
-    grid-column: 6 / span 7;
-    display: flex; flex-direction: column; justify-content: flex-start;
-    padding-bottom: 0;
-    /* min-height: 0 + overflow: hidden lets the prose clip cleanly inside
-       row 1 instead of overflowing the section and pushing the stats row
-       off-screen on short viewports. Trailing paragraphs may tuck under
-       the fold — acceptable trade to keep the stats row always visible. */
-    min-height: 0;
-    overflow: hidden;
+    display: flex; flex-direction: column;
+    gap: clamp(16px, 2.6vh, 26px);
+    min-width: 0;
+    max-width: 56ch;
   }
-  /* [#8] Unified section-intro H2 size; [#1 partial] weight:400 prevents faux-bold */
-  .about-text .lede {
-    font-family: "Instrument Sans"; font-size: var(--section-h2);
-    font-weight: 500;
-    line-height: 1.1; letter-spacing: -0.02em;
-    color: var(--ink);
-    max-width: 22ch;
-    margin: 0 0 24px;
-  }
-  .about-text .lede em { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
   .about-text .body {
-    font-size: 16px; line-height: 1.55; color: var(--ink-soft);
-    max-width: 52ch;
+    font-size: clamp(15px, 1.15vw, 18px);
+    line-height: 1.6; color: var(--ink-soft);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  /* The bridge line into the thesis — same professional body voice, just
+     lighter, so the eye slides down to the italic climax. */
+  .about-text .lead-in { color: var(--ink-mute); }
+  .sync-line {
+    /* Same voice as the body prose — doesn't shout over it.
+       The three egg words still pop via .egg styling (Fraunces italic). */
+    font-family: "Instrument Sans", sans-serif; font-weight: 400;
+    font-size: clamp(15px, 1.15vw, 18px);
+    line-height: 1.6; letter-spacing: 0;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  /* The egg words inside the sync-line get a subtle Fraunces italic accent
+     so "people, data & machines" still feel distinct and interactive. */
+  .sync-line .egg {
+    font-family: "Fraunces", serif; font-style: italic; font-weight: 400;
+    font-size: 1.08em;    /* just a hair larger to honour the italic glyph */
+    color: var(--ink);
   }
   .stats {
-    grid-column: 1 / -1;
-    align-self: end;
-    margin-top: 24px;
+    margin-top: clamp(18px, 3.4vh, 34px);
     border-top: 1px solid var(--rule);
     padding-top: 20px;
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
@@ -383,12 +643,32 @@
     color: var(--ink-mute); margin-bottom: 10px;
   }
   .stat .v {
-    font-family: "Instrument Serif"; font-size: clamp(22px, 2vw, 30px);
+    font-family: "Fraunces"; font-size: clamp(22px, 2vw, 30px);
     line-height: 1.05; letter-spacing: -0.01em;
   }
   .stat .v small {
     font-family: "Instrument Sans"; font-size: 12px; font-weight: 500;
     color: var(--ink-mute); display: block; margin-top: 6px; letter-spacing: 0;
+  }
+
+  /* Short desktop windows: compress the spread so lede + row + colophon
+     land in one screen. */
+  @media (min-width: 901px) and (max-height: 1040px) {
+    section.full.about { padding-bottom: 30px; }
+    .about .lede { font-size: clamp(28px, 3.6vw, 52px); margin: 8px 0 18px; }
+    /* Narrower photo column than before the mat existed — the mat + caption
+       add ~48px of height, so the column gives it back. */
+    .about-row { grid-template-columns: minmax(190px, 240px) minmax(0, 1fr); }
+    .about-portrait { padding: 8px 8px 4px; }
+    .photo-caption { font-size: 18px; margin: 7px 3px 2px; }
+    .about-text .body { font-size: 15px; }
+    .stats { margin-top: 16px; padding-top: 14px; }
+    .stat .k { margin-bottom: 6px; }
+  }
+  /* Small laptops (1280x720, 1366x768 and the like): let the lede run wider
+     so it sets in two lines instead of three. */
+  @media (min-width: 901px) and (max-height: 800px) {
+    .about .lede { max-width: 36ch; }
   }
 
   /* ---------- Currently ---------- */
@@ -404,7 +684,7 @@
     max-width: 24ch;
   }
   .currently .big em {
-    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
+    font-family: "Fraunces"; font-style: italic; font-weight: 400;
     color: var(--ink);
   }
   .currently .big .quiet { color: var(--ink-mute); }
@@ -423,10 +703,20 @@
   .meta-card .v {
     font-family: "Instrument Sans"; font-size: 16px; line-height: 1.5;
   }
-  .meta-card .v .em { font-family: "Instrument Serif"; font-style: italic; font-size: 18px; }
+  .meta-card .v .em { font-family: "Fraunces"; font-style: italic; font-size: 18px; }
 
-  /* ---------- Work / Card grid ---------- */
-  .reflections { background: var(--bg); justify-content: flex-start; }
+  /* ---------- Work / Card grid — the night chapter ----------
+     The one dark passage in the story: essays "written between factory
+     visits and flights home" get the late-night ink they were written in.
+     Cream type on deep ink, terracotta glowing warmer than it can on
+     paper. The nav inverts while passing over (JS toggles .over-dark). */
+  /* overflow: visible lets the tilted card corners breathe past the section
+     edge during the entrance animation. The dark background is still contained
+     because sections are laid out in a stacking block — nothing spills visually. */
+  .reflections { background: var(--night); color: var(--cream); justify-content: flex-start; overflow: visible; }
+  .reflections .section-tag { color: var(--cream-mute); }
+  .reflections .section-tag .num { color: var(--accent); }
+  .reflections ::selection { background: var(--cream); color: var(--night); }
 
   .work-header {
     display: flex; align-items: flex-start; gap: 48px;
@@ -435,203 +725,331 @@
   /* [#8] Same section-intro scale as About lede */
   .work-header h2 {
     flex: 1;
-    font-family: "Instrument Sans"; font-weight: 500;
+    font-family: "Fraunces", serif; font-weight: 400;
     font-size: var(--section-h2);
-    letter-spacing: -0.02em; line-height: 1.1; margin: 0;
+    letter-spacing: -0.02em; line-height: 1.08; margin: 0;
   }
-  .work-header h2 em { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
+  .work-header h2 em { font-family: "Fraunces"; font-style: italic; font-weight: 400; }
+  .reflections .work-desc { color: var(--cream-soft); }
   .work-desc {
     flex: 0 0 30%; font-size: 14px; line-height: 1.65;
     color: var(--ink-soft); margin: 0; padding-top: 4px; max-width: 38ch;
   }
 
-  /* 3-up card grid */
+  /* 3-up card grid — middle card drops lower for an editorial, pinned-up
+     rhythm rather than a uniform template row. */
+  /* Cards size to their content (no more full-height image) and sit toward
+     the top of the section; align-items: start keeps each at its natural
+     height while the foot's margin-top:auto still bottoms the meta row when
+     a neighbour is taller. max-width caps how wide a 3-up card can get so
+     they read as compact filed notes, not billboards. */
   .work-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 16px; flex: 1; min-height: 0;
-    align-items: start;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 340px));
+    justify-content: center;
+    gap: clamp(20px, 2.4vw, 40px);
+    align-items: stretch;          /* all cards stretch to the tallest card's height */
+    /* Fill the section's mid-band and centre the compact row so the cards
+       sit balanced between the header and the footer instead of hugging
+       the top — the empty ink below then reads as intentional air. */
+    flex: 1; min-height: 0; align-content: center;
+    margin-top: 8px;
+    /* Cards rotate on entrance — let them bleed outside the grid box */
+    overflow: visible;
   }
+  /* With align-items:stretch all cards fill to the same height — no offset needed. */
+  /* The "messy" tilt only happens during the entrance animation — GSAP
+     sweeps cards in from an exaggerated angle and lands them straight.
+     --rest-rot is kept on the nth-child rules only so the JS can read
+     it to compute each card's unique entry angle; it is NOT applied as
+     a CSS transform so clearProps doesn't re-tilt after the tween ends. */
   .work-card {
+    --rest-rot: 0deg;
     display: flex; flex-direction: column;
-    border: 1px solid var(--rule); border-radius: 10px;
-    padding: 14px; background: var(--bg); color: var(--ink);
+    border: 1px solid var(--night-rule); border-radius: 10px;
+    padding: 14px; background: var(--night-2); color: var(--cream);
     overflow: hidden;
-    transition: border-color .3s ease, transform .4s cubic-bezier(.7,.05,.2,1);
+    /* No resting rotation — cards sit straight after the entrance */
+    transition: border-color .3s ease, box-shadow .3s ease,
+                transform .4s cubic-bezier(.7,.05,.2,1);
     min-height: 0;
   }
-  .work-card:hover { border-color: var(--ink); transform: translateY(-3px); }
+  .work-grid .work-card:nth-child(1) { --rest-rot: -1.9deg; }
+  .work-grid .work-card:nth-child(2) { --rest-rot:  1.6deg; }
+  .work-grid .work-card:nth-child(3) { --rest-rot: -1.2deg; }
+  .work-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cream-soft);
+    box-shadow: 0 22px 40px -22px rgba(0,0,0,.7);
+  }
 
   /* top row: category pill + arrow */
   .work-card-top {
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 12px; flex-shrink: 0;
   }
-  /* [#10] --mono-xs for in-card labels */
+  /* Category is the card's visual anchor now that the image is gone: a
+     colour-coded tint chip + a small line icon. Each writing type owns a
+     hue drawn from the bento food palette (tomato / amber / greens),
+     brightened to carry on the night ink. The number and icon inherit it,
+     so each card reads as one colour at a glance. */
+  .work-card { --cat: var(--cream-soft); }
+  .work-card.cat-field { --cat: #d0693e; } /* tomato */
+  .work-card.cat-essay { --cat: #d6a55a; } /* amber  */
+  .work-card.cat-study { --cat: #a2b45f; } /* greens */
   .work-card-category {
+    display: inline-flex; align-items: center; gap: 7px;
     font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); text-transform: uppercase;
-    color: var(--ink-soft); padding: 4px 10px;
-    border: 1px solid var(--rule); border-radius: 999px;
+    color: var(--cat);
+    padding: 5px 11px 5px 8px;
+    background: color-mix(in srgb, var(--cat) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--cat) 34%, transparent);
+    border-radius: 999px;
+  }
+  .work-card-category .cat-icon {
+    width: 15px; height: 15px; flex-shrink: 0;
+    stroke: var(--cat); fill: none;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
   }
   .work-card-arrow {
     width: 26px; height: 26px; border-radius: 50%;
-    border: 1px solid var(--rule); background: var(--bg);
+    border: 1px solid var(--night-rule); background: transparent;
     display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: var(--ink); flex-shrink: 0;
+    font-size: 12px; color: var(--cream); flex-shrink: 0;
     transition: background .25s ease, border-color .25s ease, color .25s ease;
   }
-  .work-card:hover .work-card-arrow { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .work-card:hover .work-card-arrow { background: var(--cream); border-color: var(--cream); color: var(--night); }
 
-  /* title + tags sit above the image */
+  /* Not published yet: no link, so no arrow and no hover lift. */
+  .work-card-soon {
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--cream-mute); white-space: nowrap;
+  }
+  .work-card.is-soon:hover { transform: none; border-color: var(--night-rule); box-shadow: none; }
+  .work-card.is-soon:hover .work-card-thumb img { filter: saturate(0.9) brightness(0.92); transform: none; }
+  .work-card.is-soon:hover .work-card-thumb::after { opacity: 0; }
+
   .work-card-title {
-    font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
-    font-size: clamp(15px, 1.25vw, 20px);
-    line-height: 1.22; letter-spacing: -0.01em;
-    margin: 0 0 10px; flex-shrink: 0;
+    font-family: "Fraunces"; font-style: italic; font-weight: 400;
+    font-size: clamp(18px, 1.5vw, 24px);
+    line-height: 1.18; letter-spacing: -0.01em;
+    margin: 14px 0 8px; flex-shrink: 0;
+  }
+  /* The dek earns the space the texture block used to waste — a one-line
+     taste of the piece. */
+  .work-card-dek {
+    font-size: 13.5px; line-height: 1.5;
+    color: var(--cream-soft);
+    margin: 0 0 18px;
+    min-height: 2em; /* keeps the foot roughly level across cards */
+  }
+  .work-card-foot {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-shrink: 0;
   }
   .work-card-tags {
-    display: flex; gap: 6px; flex-wrap: wrap;
-    /* Reserve room for two tag rows so cards with a single tag still
-       align vertically with cards that need two (e.g. card 01's
-       "Manufacturing IT" + "Digital Transformation"). One pill = 25px,
-       gap = 6px → 25 + 6 + 25 = 56px. */
-    min-height: 56px;
-    align-content: flex-start;
-    margin-bottom: 12px; flex-shrink: 0;
+    display: flex; gap: 6px; flex-wrap: wrap; align-content: flex-start;
   }
-  /* [#10, #11] Unified xs size + standard tracking */
   .work-card-tags .tag {
     font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); text-transform: uppercase;
-    padding: 4px 9px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-mute);
+    padding: 3px 9px; border: 1px solid var(--night-rule); border-radius: 999px; color: var(--cream-mute);
     white-space: nowrap;
   }
-
-  /* image fills remaining card height */
-  .work-card-image {
-    position: relative; flex: none; aspect-ratio: 4 / 3; border-radius: 6px;
-    overflow: hidden; min-height: 0;
-  }
-  .work-card-image .tex { position: absolute; inset: 0; }
   .work-card-num {
-    position: absolute; bottom: 10px; right: 12px;
-    font-family: "Instrument Serif"; font-style: italic;
-    font-size: 26px; letter-spacing: -0.02em; z-index: 2;
+    font-family: "Fraunces"; font-style: italic;
+    font-size: 22px; letter-spacing: -0.02em;
+    color: var(--cat); opacity: .8; flex-shrink: 0;
   }
 
-  /* card image textures (mirrors the bento cell language) */
-  .img-tomato { background: #c2562b; }
-  .img-tomato .tex {
-    background-image: radial-gradient(rgba(255,255,255,.2) 1px, transparent 2px);
-    background-size: 10px 10px;
+  /* Thumbnail image strip — shown when a card has class `has-thumb`.
+     Sits between the top row and the title; uses a fixed aspect-ratio
+     container so the image never distorts the card's column rhythm. */
+  .work-card-thumb {
+    position: relative;
+    width: calc(100% + 28px); /* bleed past the 14px card padding on both sides */
+    margin: 6px -14px 14px;
+    height: 170px;
+    overflow: hidden;
+    border-top: 1px solid var(--night-rule);
+    border-bottom: 1px solid var(--night-rule);
+    flex-shrink: 0;
   }
-  .img-tomato .work-card-num { color: rgba(255,255,255,.5); }
+  .work-card-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: saturate(0.9) brightness(0.92);
+    transition: filter .45s ease, transform .55s cubic-bezier(.7,.05,.2,1);
+  }
+  .work-card:hover .work-card-thumb img {
+    filter: saturate(1) brightness(1);
+    transform: scale(1.03);
+  }
+  /* Subtle amber gradient veil that brightens the cat colour on hover */
+  .work-card-thumb::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 55%,
+      color-mix(in srgb, var(--cat) 28%, transparent) 100%
+    );
+    transition: opacity .4s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .work-card:hover .work-card-thumb::after { opacity: 1; }
 
-  .img-rice { background: #f1e9d3; }
-  .img-rice .tex {
-    background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 26px),
-      repeating-linear-gradient(0deg,  rgba(0,0,0,.07) 0 1px, transparent 1px 26px);
+  /* Small laptops: shorter thumbnails keep header, cards and footer on
+     one screen. */
+  @media (min-width: 901px) and (max-height: 800px) {
+    section.full.reflections { padding-bottom: 30px; }
+    .work-header { margin-bottom: 12px; }
+    .work-card-thumb { height: 124px; }
+    .work-card-dek { margin-bottom: 14px; }
   }
-  .img-rice .work-card-num { color: var(--accent); }
 
-  .img-ink { background: #2a2620; }
-  .img-ink .tex {
-    background: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px);
-  }
-  .img-ink .work-card-num { color: rgba(255,255,255,.3); }
 
   /* [#11] Standard tracking */
   .more {
     margin-top: 14px;
     display: flex; justify-content: space-between; align-items: baseline;
-    color: var(--ink-mute);
+    color: var(--cream-mute);
     font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
     flex-shrink: 0;
   }
-  .more .right .blink { color: var(--accent); }
+  .more .right .blink { color: var(--accent-text); }
 
-  /* ---------- Whimsy / Bento ---------- */
-  .whimsy { background: var(--bg); }
-  .whimsy-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 56px;
-    flex: 1; min-height: 0;
-    align-items: stretch;
-    margin-top: 24px;
+  /* Carousel position dots — built by JS, only shown on the mobile
+     filing-drawer layout (display: flex inside the 900px media query).
+     The active dot stretches into a small terracotta pill. */
+  .work-dots {
+    display: none;
+    justify-content: center; align-items: center; gap: 8px;
+    margin-top: 14px;
+    flex-shrink: 0;
   }
-  .whimsy-left { display: flex; flex-direction: column; justify-content: center; }
-  /* [#8] Unified section-intro size; [#13] h2 default 700 → 600 so .bold span is consistent */
+  .work-dots button {
+    position: relative;
+    width: 7px; height: 7px; border-radius: 999px;
+    background: var(--cream-mute);
+    transition: width .35s cubic-bezier(.7,.05,.2,1), background .35s ease;
+  }
+  /* Invisible halo widens each dot's touch target past its 7px body. */
+  .work-dots button::after { content: ""; position: absolute; inset: -10px; }
+  .work-dots button.on { width: 22px; background: var(--accent); }
+
+  /* ---------- Whimsy / Bento — the stage ----------
+     Tonal shift: the page's one section on the darker paper (--bg-2), a
+     scene change from work to play. Composition is centered — a headline
+     over a lit stage: the tray is the hero, and everything you need to
+     know about a compartment lives on ONE index card pinned beside it.
+     No chips, no parallel panels — hover/tap the food itself. */
+  .whimsy { background: var(--bg-2); }
+  .whimsy .section-tag .num { color: var(--accent-text); }
+  .whimsy-head {
+    text-align: center;
+    margin: 4px auto 8px;
+    max-width: 900px;
+    flex-shrink: 0;
+  }
   .whimsy-headline {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
     font-size: var(--section-h2);
-    font-weight: 500;
-    line-height: 1.1; letter-spacing: -0.02em;
-    margin: 0 0 24px; max-width: 14ch;
+    line-height: 1.08; letter-spacing: -0.02em;
+    margin: 0 0 10px;
   }
-  .whimsy-headline .bold { font-family: "Instrument Sans"; font-weight: 500; }
-  .whimsy-headline .ital { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; }
-  .whimsy-body {
-    font-size: 16px; line-height: 1.55; color: var(--ink-soft);
-    max-width: 48ch; margin: 0 0 32px;
-    min-height: 8.5em;
-    transition: opacity .35s ease;
+  .whimsy-headline em {
+    font-style: italic; color: var(--accent-text);
   }
-  .chip-row {
-    display: flex; gap: 12px; margin-bottom: 28px;
-    flex-wrap: wrap;
+  .whimsy-kicker {
+    font-family: "Caveat", cursive;
+    font-size: clamp(20px, 1.8vw, 28px);
+    color: var(--ink-soft);
+    margin: 0;
+    transform: rotate(-1deg);
   }
-  .chip {
-    --c: var(--bg-2);
-    display: flex; flex-direction: column;
-    width: 78px; padding: 8px 10px;
-    border: 1px solid var(--rule); border-radius: 8px;
-    background: var(--bg);
-    text-align: left;
-    transition: transform .3s cubic-bezier(.7,.05,.2,1), border-color .3s ease, background .3s ease;
-  }
-  .chip:hover { transform: translateY(-2px); }
-  .chip[aria-pressed="true"] {
-    border-color: var(--ink); background: var(--bg-2);
-  }
-  .chip .swatch {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: 4px;
-    background: var(--c); margin-bottom: 8px;
-    position: relative; overflow: hidden;
-  }
-  .chip .swatch.rice { background: #f4ecdc; }
-  .chip .swatch.rice::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(var(--ink) 0.7px, transparent 1px);
-    background-size: 5px 5px; opacity: 0.55;
-  }
-  .chip .swatch.tomato { background: #c2562b; }
-  .chip .swatch.tomato::before {
-    content: ""; position: absolute; inset: 0;
-    background:
-      radial-gradient(circle at 30% 40%, rgba(0,0,0,.18) 0 14%, transparent 16%),
-      radial-gradient(circle at 65% 65%, rgba(0,0,0,.14) 0 12%, transparent 14%);
-  }
-  .chip .swatch.berry { background: #7a3b5e; }
-  .chip .swatch.berry::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(255,255,255,0.35) 1px, transparent 2px);
-    background-size: 7px 7px;
-  }
-  .chip .swatch.greens { background: #5e6b3a; }
-  .chip .swatch.greens::before {
-    content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 3px, transparent 3px 6px);
-  }
-  .chip .swatch.amber { background: #d6a55a; }
-  .chip .swatch.amber::before {
-    content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 7px);
-  }
-  /* [#10, #11] xs size + standard tracking */
-  .chip .grp { font-family: "JetBrains Mono"; font-size: var(--mono-xs); letter-spacing: var(--mono-track); color: var(--ink-mute); text-transform: uppercase; }
-  .chip .verb { font-family: "Instrument Sans"; font-weight: 600; font-size: 14px; color: var(--ink); margin-top: 2px; }
-  .chip[aria-pressed="true"] .verb { color: var(--accent); }
 
-  /* [#10, #11] sm size + standard tracking */
+  /* Stage: the tray sits centered; five sticky notes are parked in the
+     margin around it. Only the hovered compartment's note is visible, so
+     it pops out near that food — the empty space around the tray comes
+     alive without a single note ever covering the tray. */
+  .whimsy-stage {
+    position: relative;
+    flex: 1; min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .bento-wrap {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 0;
+    z-index: 2;
+  }
+  .tray-hint {
+    font-family: "Caveat", cursive;
+    font-size: clamp(18px, 1.5vw, 24px);
+    color: var(--ink-mute);
+    margin: 12px 0 0;
+    transform: rotate(-1.5deg);
+  }
+
+  /* The five notes overlay the whole stage but sit in its corners; the
+     centered tray keeps clear air between itself and every note. */
+  .whimsy-notes { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .whimsy-note {
+    position: absolute;
+    width: min(272px, 22vw);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 20px 20px 16px;
+    box-shadow: 0 16px 36px -18px rgba(22, 20, 15, .42);
+    display: flex; flex-direction: column; gap: 8px;
+    opacity: 0; pointer-events: none;
+    transform: translateY(12px) scale(.95) rotate(var(--tilt, 0deg));
+    transition: opacity .38s ease, transform .5s cubic-bezier(.7,.05,.2,1);
+  }
+  .whimsy-note.is-shown {
+    opacity: 1; pointer-events: auto;
+    transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+  }
+  .whimsy-note .note-pin {
+    position: absolute; top: -10px; left: 26px;
+    width: 66px; height: 20px;
+    background: color-mix(in srgb, var(--amber) 74%, transparent);
+    opacity: .6; transform: rotate(-5deg);
+    clip-path: polygon(3% 0, 97% 7%, 100% 93%, 0 100%);
+  }
+  /* Parked on the side of the tray that mirrors each compartment, out in
+     the whitespace beyond the tray's edge. */
+  .whimsy-note.note-0 { top: 1%;    left: 1%;  --tilt: -2.4deg; }
+  .whimsy-note.note-1 { top: 4%;    right: 1%; --tilt:  2deg; }
+  .whimsy-note.note-2 { top: 38%;   left: -1%; --tilt:  1.5deg; }
+  .whimsy-note.note-3 { bottom: 3%; left: 3%;  --tilt: -1.7deg; }
+  .whimsy-note.note-4 { bottom: 5%; right: 2%; --tilt:  2.4deg; }
+  .whimsy-note .note-k {
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs);
+    letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .whimsy-note .note-verb {
+    font-family: "Fraunces", serif; font-style: italic; font-weight: 400;
+    font-size: clamp(28px, 2.3vw, 38px); line-height: 1;
+    letter-spacing: -0.01em; margin: 0;
+  }
+  .whimsy-note .note-body {
+    font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); margin: 0;
+  }
+  .whimsy-note .note-quote {
+    font-family: "Caveat", cursive; font-size: 20px; line-height: 1.15;
+    color: var(--accent-text); margin: 2px 0 0; transform: rotate(-1deg);
+  }
   .whimsy-handle {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 10px 16px;
@@ -640,18 +1058,63 @@
     font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track);
     color: var(--ink); width: fit-content;
     transition: background .25s ease, border-color .25s ease;
+    margin-top: 4px;
   }
-  .whimsy-handle:hover { background: var(--bg-2); border-color: var(--ink); }
-  .whimsy-handle .arr { color: var(--accent); }
+  @media (hover: hover) {
+    .whimsy-handle:hover { background: var(--bg-2); border-color: var(--ink); }
+  }
+  .whimsy-handle .arr { color: var(--accent-text); }
+  /* Placeholder destinations: keep the label, drop the link affordance. */
+  .whimsy-handle.is-static { pointer-events: none; border-style: dashed; color: var(--ink-mute); }
+  .whimsy-handle.is-static .arr { display: none; }
 
-  .pagination-dots {
-    display: flex; gap: 6px; margin-top: 28px;
+  /* ---------- Verb chips ----------
+     A docked index below the tray: the five compartments named as an
+     explicit, always-visible row. They make the tray's structure legible
+     at a glance (no more "is this interactive?"), give big touch targets
+     on phones where the bottom-row compartments are ~40px slivers, and
+     drive the exact same state as poking a food — hover/focus/tap a chip
+     and its compartment swells, its art blooms, its note shows. Selection
+     is two-way: poking a food lights its chip. The handwritten tray-hint
+     still sits above them as the playful invitation; the chips are the
+     wayfinding underneath it. */
+  .verb-chips {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-shrink: 0;
   }
-  .pagination-dots i {
-    width: 22px; height: 2px; background: var(--rule); display: block;
-    transition: background .3s ease, transform .3s ease;
+  .verb-chip {
+    display: inline-flex; align-items: baseline; gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--bg);
+    font-family: "JetBrains Mono"; font-size: var(--mono-xs);
+    letter-spacing: var(--mono-track); text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: border-color .25s ease, background .25s ease, color .25s ease, transform .25s ease;
   }
-  .pagination-dots i.on { background: var(--ink); }
+  .verb-chip .n { font-size: 10px; color: var(--accent-text); transition: color .25s ease; }
+  @media (hover: hover) {
+    .verb-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+  }
+  .verb-chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .verb-chip.on .n { color: var(--amber); }
+
+  /* Short desktop windows: shrink the header so tray + card stay on one
+     screen. */
+  @media (min-width: 901px) and (max-height: 980px) {
+    section.full.whimsy { padding-bottom: 24px; }
+    .whimsy-head { margin: 0 auto 4px; }
+    .whimsy-headline { font-size: clamp(26px, 4.2vh, 42px); margin-bottom: 6px; }
+    .whimsy-kicker { font-size: 19px; }
+    .whimsy .bento { width: min(60svh, 42vw); }
+    .tray-hint { margin-top: 6px; font-size: 17px; }
+    .verb-chips { margin-top: 10px; gap: 8px; }
+    .verb-chip { padding: 7px 13px; }
+    .whimsy-note { padding: 16px 16px 13px; gap: 6px; }
+    .whimsy-note .note-body { font-size: 13px; }
+  }
 
   /* Bento — SVG artwork. The background art (Bento_bg.svg, 1024×1024)
      contains the wooden box, dividers, chopsticks, and placemat — all in
@@ -660,8 +1123,10 @@
      container at every viewport. */
   .bento {
     position: relative;
-    width: 100%;
-    max-width: 100%;
+    /* The tray is the centerpiece, but sized to leave a clear margin ring
+       on every side for the sticky notes: 64svh (room above/below for
+       headline + hint) capped at 44vw (room left/right for the notes). */
+    width: min(64svh, 44vw);
     aspect-ratio: 1 / 1;
     height: auto;
   }
@@ -678,8 +1143,14 @@
     border: 0;
     padding: 0;
     margin: 0;
-    cursor: pointer;
+    /* cursor inherits the button reset (none on fine pointers, pointer on
+       coarse) so the custom cursor is the only one visible on desktop. */
     transition: transform .5s cubic-bezier(.7,.05,.2,1), filter .35s ease;
+  }
+  /* Slightly larger touch target on coarse pointers — the bottom-row
+     compartments are ~40px tall on a 360px phone. */
+  @media (pointer: coarse) {
+    .cell::after { content: ""; position: absolute; inset: -6px; }
   }
   /* Food image fits inside the cell at its natural aspect ratio (contain,
      no cropping). Each cell is then sized so the contained food appears
@@ -693,17 +1164,26 @@
     top: 0; left: 0;
     width: 100%; height: 100%;
     object-fit: contain;
-    object-position: center;
+    /* Gravity: every food rests on the compartment floor. The cell bottom
+       is aligned to the cavity bottom, so bottom-anchoring the contained
+       image puts the food ON the floor regardless of variant height. */
+    object-position: center bottom;
     display: block;
     pointer-events: none;
     -webkit-user-drag: none;
+    transition: opacity .4s ease;
   }
+  /* Both art variants are stacked and cross-faded — no src swapping means
+     no decode flash and the hover variants are loaded up front. */
+  .cell .food-hover { opacity: 0; }
+  .cell.active .food-hover { opacity: 1; }
+  .cell.active .food-default { opacity: 0; }
   /* grp-tags ("01 / STAPLES" etc.) are hidden — the numbered labels feel
      redundant alongside the chip panel. Only verb-tags remain. */
   .cell .grp-tag { display: none; }
   .cell .verb-tag {
     position: absolute; bottom: 7%; left: 7%;
-    font-family: "Instrument Serif"; font-style: italic; font-size: clamp(12px, 1.2vw, 18px);
+    font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(14px, 1.4vw, 22px);
     color: rgba(255,255,255,0.95);
     /* Soft dark shadow keeps white labels readable on any food colour
        (e.g. white rice would otherwise hide the "Write" label). */
@@ -713,58 +1193,51 @@
   }
   .cell.active {
     z-index: 3;
-    transform: scale(1.05);
-    filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));
+    /* Physics: a selected food swells up out of its compartment while its
+       base stays planted on the floor — transform-origin: bottom center, so
+       it grows upward and only marginally sideways (never the center-origin
+       inflation that pushed the full-bleed rice through all four walls).
+       Scale is a fraction of each food's own size, so the gesture is
+       identical for all five regardless of compartment size. The shadow
+       carries the depth/lift cue. */
+    transform: scale(1.045);
+    transform-origin: bottom center;
+    filter: drop-shadow(0 7px 15px rgba(0,0,0,.32));
   }
 
   /* Per-cell positioning (left/top/width/height in % of the 1024 canvas).
-     Tuned to match the compartment cavities drawn into Bento_bg.svg.
-     Easy to tweak: just adjust the four values per cell. */
-  /* Cells aligned to the EXACT compartment positions in Bento_bg.svg
-     (measured via pixel analysis of the bento dark interior).
-     Each cell has the food's natural aspect ratio, so object-fit:contain
-     fills the cell exactly. Each cell fills its compartment WIDTH; foods
-     whose aspect is wider than their compartment slightly overflow
-     vertically (intentional "stuffing" look).
-       Compartments (DOM%):
-         TL 38.09×23.05 (1.65)   TR 31.05×23.05 (1.35)
-         BL 24.21×12.21 (1.98)   BM 20.41×12.21 (1.67)   BR 18.36×12.21 (1.50)
-       Foods aspect: Rice 1.78, E+C 1.33, Salad 1.66, Veggies 1.77, F+C 1.52 */
-  .cell-01 { left: 15.43%; top: 19.97%; width: 38.09%; height: 21.4%; }  /* Rice — fills TL width, 1.65% v gap centered */
-  .cell-02 { left: 54.69%; top: 18.99%; width: 31.05%; height: 23.35%; } /* E+C — fills TR width, 0.3% v overflow */
-  /* Salad lifted UP so its leafy top fits into the rice's bottom-left
-     "jigsaw" gap (created by the rice SVG's scattered grain ellipses). */
-  .cell-03 { left: 17.29%; top: 38%;    width: 24.21%; height: 14.58%; } /* Salad — leaves extend into rice gap */
-  /* Veggies lifted UP, made taller, bottom aligned with sweets bottom (55.50%) */
-  .cell-04 { left: 41.42%; top: 42%;    width: 23.9%;  height: 13.5%; }  /* Veggies — bottom @ 55.5% (= sweets) */
-  .cell-05 { left: 66.11%; top: 43.42%; width: 18.36%; height: 12.08%; } /* F+C — fills BR width */
+     Derived from pixel analysis of the cavity rectangles in Bento_bg.svg
+     (scanline runs of the dark interior, threshold r+g+b < 240).
 
-  /* Sticky-note annotation */
-  .annotation {
-    position: absolute;
-    top: -28px; right: -28px;
-    width: 240px; padding: 14px 16px;
-    background: var(--bg);
-    border: 1px solid var(--rule);
-    box-shadow: 0 8px 24px -12px rgba(0,0,0,.25);
-    border-radius: 4px;
-    font-size: 12px; line-height: 1.45;
-    color: var(--ink);
-    transform: rotate(2deg);
-    z-index: 10;
-    transition: opacity .35s ease, transform .45s cubic-bezier(.7,.05,.2,1);
-  }
-  .annotation::before {
-    content: ""; position: absolute; top: -6px; left: 16px;
-    width: 12px; height: 12px; background: var(--accent); border-radius: 50%;
-    transform: rotate(-2deg);
-  }
-  .annotation .head { font-weight: 600; margin-bottom: 6px; }
-  .annotation .handle { display: block; margin-top: 8px; font-family: "JetBrains Mono"; font-size: 10px; color: var(--ink-mute); letter-spacing: 0.05em; }
-  .annotation .arr {
-    position: absolute; top: 12px; right: 12px;
-    width: 14px; height: 14px; color: var(--accent);
-  }
+     ONE rule for all five foods — same physics everywhere:
+       width  = cavity width            (food fills its compartment)
+       height = width / min(default, hover aspect)
+                                        (cell fits the TALLER art variant, so
+                                         the cross-fade never resizes the
+                                         food's footprint — hover variants
+                                         with extra height "grow" upward)
+       bottom = cavity bottom           (food rests on the compartment floor;
+                                         object-position: center bottom)
+     Foods taller than their cavity overflow upward past the divider —
+     the intentional "stuffed" look (salad leaves, egg tops).
+
+       Cavities (DOM%):  TL 15.23→53.42  TR 54.69→85.64  bottom @ 42.09
+                         BL 15.82→41.41  BM 42.58→63.77  BR 65.04→85.06  bottom @ 55.47
+       Aspect (default/hover): Rice 1.775/1.784  E+C 1.332/1.328
+         Salad 1.665/1.656  Veggies 1.769/1.660  F+C 1.525/1.525 */
+  .cell-01 { left: 15.23%; top: 20.57%; width: 38.19%; height: 21.52%; } /* Rice    — TL, floor @ 42.09 */
+  .cell-02 { left: 54.69%; top: 18.78%; width: 30.95%; height: 23.31%; } /* E+C     — TR, 0.36% over the top */
+  .cell-03 { left: 14.72%; top: 40.01%; width: 25.59%; height: 15.46%; } /* Salad   — BL, nudged 1.1% left so its leafy crown nests into the rice's bottom-left groove (groove center ≈18.6%) */
+  .cell-04 { left: 42.58%; top: 42.70%; width: 21.19%; height: 12.77%; } /* Veggies — BM, hover grows upward */
+  .cell-05 { left: 65.04%; top: 42.34%; width: 20.02%; height: 13.13%; } /* F+C     — BR, 0.8% over */
+
+  /* Art-variant corrections. Veggies_hover and Fruits+Chocolate_hover carry
+     transparent padding inside their viewBoxes (measured opaque-pixel bbox:
+     Veggies l1.5/r1.7/t3.6/b4.7%, F+C r4%), which would render the visible
+     food narrower and floating off the floor mid-crossfade. These boxes
+     re-seat the VISIBLE pixels: full cavity width, resting on the floor. */
+  .cell-04 .food-hover { width: 103.27%; height: 103.27%; left: -1.55%; top: 1.58%; }
+  .cell-05 .food-hover { width: 104.17%; height: 104.17%; left: 0;      top: -4.17%; }
 
   /* Chopsticks live inside Bento_bg.svg — no separate CSS needed. */
 
@@ -792,8 +1265,7 @@
     background: var(--bg);
     display: grid; grid-template-rows: 1fr auto;
     grid-template-columns: minmax(0, 1fr);
-    height: 100svh;
-    min-height: 620px;
+    min-height: 100svh;
     padding: 96px 36px 0;
     overflow: hidden;
   }
@@ -840,6 +1312,16 @@
   .hello-link:hover::before { transform: translateY(0); }
   .hello-link > * { position: relative; z-index: 1; }
   /* [#11] Standard tracking */
+  /* The pill's absolute `top` is measured from this wrapper, which starts
+     exactly at the heading's top — the pre-line above doesn't shift it. */
+  .hello-heading-wrap { position: relative; }
+  .hello-pre {
+    font-family: "Caveat", cursive;
+    font-size: clamp(20px, 2vw, 30px);
+    color: var(--ink-mute);
+    margin: 0 0 6px;
+    transform: rotate(-1.5deg);
+  }
   .hello .kicker {
     font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
     color: var(--ink-mute); margin-bottom: 32px;
@@ -848,7 +1330,7 @@
      Heading and pill BOTH derive from --hello-big-fs-final so they
      scale in lockstep at every viewport. */
   .hello .big {
-    font-family: "Instrument Serif"; font-style: italic;
+    font-family: "Fraunces"; font-style: italic;
     font-size: var(--hello-big-fs-final);
     font-weight: 400;
     line-height: 1.05; letter-spacing: -0.03em;
@@ -914,8 +1396,24 @@
   .email-btn:hover { color: var(--bg); }
   .email-btn:hover::before { transform: translateY(0); }
   .email-btn > * { position: relative; z-index: 1; }
-  .email-btn .copy-state { color: var(--accent); margin-left: 4px; opacity: 0; transition: opacity .3s ease; font-size: 11px; }
+  .email-btn .copy-state { color: var(--accent-text); margin-left: 4px; opacity: 0; transition: opacity .3s ease; font-size: 11px; }
   .email-btn.copied .copy-state { opacity: 1; }
+  /* Small phones: keep the SAME pill-through-ascenders overlap as desktop,
+     recalibrated for the compact pill. At 11px mono + 12px padding the pill
+     is ~268px wide (fits 320px screens) and ~42px tall, so the lift formula
+     swaps desktop's 54px pill height for 42px — the pill's bottom edge
+     still lands exactly 35% down the heading box at every viewport. */
+  @media (max-width: 560px) {
+    .email-btn {
+      top: calc(0.35 * var(--hello-big-fs-final) - 42px);
+      padding: 12px 18px;
+      font-size: 11px;
+      gap: 8px;
+    }
+    /* At phone font sizes the lifted pill rises ABOVE the heading's top —
+       push the handwritten pre-line up out of its way (~20px clearance). */
+    .hello-pre { margin-bottom: 44px; }
+  }
 
   /* ---------- Marquee footer ---------- */
   .marquee-wrap {
@@ -928,7 +1426,7 @@
   .marquee {
     display: flex; gap: 32px;
     white-space: nowrap;
-    font-family: "Instrument Serif"; font-style: italic;
+    font-family: "Fraunces"; font-style: italic;
     font-size: clamp(14px, 1.8vw, 22px);
     line-height: 1;
     will-change: transform;
@@ -945,71 +1443,249 @@
     font-family: "JetBrains Mono"; font-size: var(--mono-sm); letter-spacing: var(--mono-track); text-transform: uppercase;
     color: var(--ink-mute);
   }
-  .footer .center { text-align: center; }
+  .footer .center {
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  /* Colophon seal — the monogram as a terracotta chop above the credit
+     line, slightly rotated like a hand-pressed stamp. */
+  .footer-seal {
+    width: 32px; height: 32px;
+    color: var(--accent);
+    transform: rotate(-6deg);
+    opacity: .9;
+  }
   .footer .right { text-align: right; }
 
   /* ---------- Reveal helpers ----------
-     IMPORTANT: the [data-split] words/spans intentionally do NOT carry an
-     initial transform: translateY(110%) here. That state is applied by
-     GSAP just before its animation runs (`gsap.set(..., {yPercent: 110})`).
-     If GSAP fails to load (slow CDN, file:// CSP, network issue) the text
-     simply renders at its natural position instead of being painted 110%
-     below its box (which would push it into the marquee on short screens).
+     IMPORTANT: neither [data-reveal] nor [data-split] carries a CSS-hidden
+     initial state. GSAP applies the hidden state itself just before
+     animating (fromTo / gsap.set), so if a CDN script fails to load — or
+     the user prefers reduced motion — every element simply renders at its
+     natural, fully visible position. CSS-side opacity:0 here would leave
+     most of the page invisible whenever GSAP is absent.
      The `.is-splitting` class is added by JS once GSAP has set the
      initial state — that's when overflow:hidden + padding kick in. */
-  [data-reveal] { opacity: 0; transform: translateY(28px); }
   [data-split] .word { display: inline-block; vertical-align: bottom; }
   [data-split] .word > span { display: inline-block; }
   [data-split].is-splitting .word { overflow: hidden; padding: 0.06em 0.04em 0.04em 0; }
   [data-split].split-done .word { overflow: visible; padding: 0; }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
-    .nav { padding: 18px 20px; }
-    .nav .center { display: none; }
-    section.full, .hello { padding-left: 20px; padding-right: 20px; }
-    .hero { padding: 0 20px; --hero-vw: 13vw; }
-    .hero-main {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    .hero-rule { padding: 0; justify-content: flex-start; }
-    .hero-rule-line {
-      width: 60px; height: 1px; max-height: none;
-    }
-    .hero-rule-line::after {
-      animation: cuedropH 3s cubic-bezier(.6,.05,.2,1) infinite;
-    }
-    @keyframes cuedropH {
-      0%   { transform: translateX(-100%); }
-      60%  { transform: translateX(100%); }
-      100% { transform: translateX(100%); }
-    }
-    .hero-context { padding: 0; max-width: none; }
+  /* Narrow-desktop tier (small laptops, portrait tablets with a mouse):
+     the full desktop layout still applies but the headline column is only
+     ~460–560px wide, so the 9vw/72px-min scale wraps row 2 ("—and Builder
+     always.") onto two lines. Drop the floor and the vw factor so both rows
+     stay single-line until the 900px stack takes over. */
+  @media (min-width: 901px) and (max-width: 1120px) {
+    .h-word { font-size: clamp(56px, 9.5vw, 200px); }
+    .h-thin { font-size: clamp(24px, 2.8vw, 48px); }
+  }
+  /* Short desktop windows: keep headline + foot inside one viewport. */
+  @media (min-width: 901px) and (max-height: 860px) {
+    .hero { --hero-vw: 10vw; }
+    .hero-margin .bio { font-size: 14px; }
+  }
 
-    .grid-12 { gap: 18px; }
-    .about-portrait { grid-column: 1 / -1; aspect-ratio: 4/3; }
-    .about-text { grid-column: 1 / -1; margin-top: 32px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
+  /* ===== MOBILE — the pocket edition =====
+     Same manuscript, re-typeset for one column and a thumb. Guiding moves:
+     · content sets each section's height (no stretched 100svh slides)
+     · the hero diagonal becomes a stacked cascade that still reads Z-wise
+     · the Work grid becomes a full-bleed, snap-scrolling filing drawer
+     · hover affordances (eggs, notes) get tap equivalents
+     · safe-area insets + ≥44px touch targets throughout */
+  @media (max-width: 900px) {
+    :root {
+      --mono-xs: 11px; /* 10px labels are below comfortable mobile legibility */
+      --section-h2: clamp(30px, 7.6vw, 46px);
+    }
+    a, button { -webkit-tap-highlight-color: transparent; }
+
+    /* -- Chrome: slimmer fixed bar, safe-area aware. The center nav is
+       hidden, so two columns: wordmark | burger (three would squeeze the
+       mark onto two lines on small phones). -- */
+    .nav {
+      padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
+      grid-template-columns: 1fr auto;
+    }
+    .nav .mark { font-size: 20px; }
+    .nav .center { display: none; }
+    .nav .nav-resume { display: none; } /* lives in the mobile menu instead */
+    .nav-burger { display: flex; }
+
+    /* Menu links rise in one after another each time it opens. */
+    .mobile-menu {
+      padding: calc(96px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));
+    }
+    .mobile-menu a {
+      opacity: 0;
+      animation: menuLinkIn .6s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .mobile-menu a:nth-child(1) { animation-delay: .05s; }
+    .mobile-menu a:nth-child(2) { animation-delay: .11s; }
+    .mobile-menu a:nth-child(3) { animation-delay: .17s; }
+    .mobile-menu a:nth-child(4) { animation-delay: .23s; }
+    .mobile-menu a:nth-child(5) { animation-delay: .31s; }
+
+    /* -- Section frame -- */
+    section.full { min-height: 0; padding: 84px 20px 48px; }
+    .section-tag { margin-bottom: 14px; }
+    .ghost-num.right { right: -6vw; }
+    .ghost-num.left  { left: -6vw; }
+
+    /* -- Hero: the diagonal becomes a stacked cascade -- */
+    .hero { padding: 0 20px calc(18px + env(safe-area-inset-bottom)); }
+    .hero-top {
+      height: auto;
+      padding: calc(80px + env(safe-area-inset-top)) 0 0;
+      flex-direction: column; align-items: flex-start; justify-content: flex-start;
+      gap: 3px;
+      font-size: 10px;
+    }
+    .hero-headline { gap: clamp(8px, 1.8vh, 18px); }
+    .hero-row { gap: 8px 14px; }
+    .h-word { font-size: clamp(52px, 16.5vw, 86px); }
+    .h-thin { font-size: clamp(22px, 6.6vw, 32px); }
+    .hero-row.row-2 { justify-content: flex-start; padding-right: 0; padding-left: 9vw; }
+    .hero-foot { flex-direction: column-reverse; align-items: stretch; gap: 26px; padding-top: 16px; }
+    .hero-margin { max-width: none; padding-left: 16px; gap: 10px; }
+    .scroll-cue { align-self: center; }
+    /* Egg captions are revealed by tap (JS toggles .egg-show). Long ones
+       wrap, and each rides on a little paper chip — on a phone the caption
+       inevitably overlaps neighbouring headline rows, so it needs its own
+       scrap of paper to stay legible. */
+    .egg .egg-label {
+      white-space: normal; width: max-content; max-width: 64vw;
+      text-align: center; font-size: 17px; line-height: 1.12;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 6px 10px;
+      box-shadow: 0 8px 20px -10px rgba(22, 20, 15, .4);
+      z-index: 5;
+    }
+
+    /* -- About: one column, the matted photograph as centerpiece.
+       The photo window goes LANDSCAPE (3:2) here: the tall 3:4 print ate
+       ~450px of a phone screen; a wide crop keeps the photo's presence at
+       roughly half that, so lede + photo + opening paragraph share the
+       first viewport without dropping any content. -- */
+    .about .lede { font-size: clamp(29px, 7.8vw, 46px); margin: 8px 0 20px; }
+    .about-row { display: flex; flex-direction: column; gap: 22px; }
+    .about-portrait { width: 100%; margin: 2px auto 4px; transform: rotate(-1.6deg); }
+    .about-portrait .portrait-window { aspect-ratio: 3 / 2; }
+    .about-portrait .portrait-img { object-position: center 8%; } /* keep the whole head in the wide crop */
+    .about-text { max-width: none; gap: 14px; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 18px 16px; margin-top: 20px; padding-top: 16px; }
+    .stat .v { font-size: 20px; }
+
     .currently-meta { grid-template-columns: 1fr; gap: 24px; }
-    .work-grid { grid-template-columns: 1fr; }
-    .work-header { flex-direction: column; gap: 12px; }
+
+    /* -- Work: the card grid becomes a swipeable filing drawer.
+       Full-bleed scroller, one snap stop per card, the next card peeking
+       past the edge as the swipe affordance; dots below track position. -- */
+    .work-header { flex-direction: column; gap: 12px; margin-bottom: 4px; }
     .work-desc { flex: none; max-width: none; }
-    .whimsy-grid { grid-template-columns: 1fr; gap: 32px; }
-    .footer { grid-template-columns: 1fr; gap: 12px; text-align: left !important; }
+    .work-grid {
+      display: flex;
+      /* Desktop centers the 3-up row; in a scroller that would strand half
+         the overflow LEFT of the scroll origin, unreachable. Start-align. */
+      justify-content: flex-start;
+      flex: none; align-content: start;
+      margin: 10px -20px 0;
+      padding: 8px 20px 10px;
+      gap: 14px;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 20px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .work-grid::-webkit-scrollbar { display: none; }
+    .work-card { flex: 0 0 min(82vw, 360px); scroll-snap-align: start; }
+    a.work-card:active { transform: scale(.985); border-color: var(--cream-soft); }
+    .work-dots { display: flex; }
+    .more { margin-top: 18px; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+    /* -- Whimsy: head → tray → one live index card, right under the food -- */
+    .whimsy-stage { position: static; flex: none; flex-direction: column; gap: 12px; }
+    .whimsy-head { text-align: left; margin: 0 0 4px; }
+    .whimsy-kicker { transform: rotate(-1deg); }
+    .bento { width: min(88vw, 54svh); }
+    .tray-hint { font-size: 17px; margin-top: 8px; }
+    /* Chips are the primary control on touch (the tray's own compartments
+       are tiny here) — left-align to the column and give them room to wrap
+       to two rows. */
+    .verb-chips { justify-content: flex-start; gap: 8px; margin-top: 12px; }
+    .verb-chip { padding: 13px 15px; } /* ~44px tall — comfortable touch target */
+    .whimsy-notes {
+      position: static; inset: auto; pointer-events: auto;
+      width: 100%;
+      /* Reserve room for a typical card (they measure ~194–303px) so
+         switching foods barely bounces the page under the reader's thumb. */
+      min-height: 270px;
+    }
+    .whimsy-note {
+      position: static; width: 100%; display: none;
+      transform: none; margin: 2px 0 0;
+      padding: 18px 18px 16px;
+    }
+    .whimsy-note.is-shown {
+      display: flex; transform: none;
+      animation: noteIn .45s cubic-bezier(.22, 1, .36, 1);
+    }
+    .whimsy-note .note-pin { display: none; }
+    .whimsy-handle { min-height: 44px; }
+
+    /* -- Say hello: full-width tappable links -- */
+    .hello { --hello-big-fs: clamp(56px, 16vw, 220px); padding: 84px 20px 0; }
+    .hello .stage { margin-top: 3vh; }
+    .hello-links { padding-bottom: 30px; }
+    .hello-links-row { flex-direction: column; align-items: stretch; width: 100%; gap: 10px; }
+    .hello-link { justify-content: center; padding: 14px 20px; }
+
+    .footer {
+      grid-template-columns: 1fr; gap: 12px; text-align: left !important;
+      padding: 26px 20px calc(26px + env(safe-area-inset-bottom));
+    }
     .footer .center, .footer .right { text-align: left; }
+    .footer .center { align-items: flex-start; }
+  }
+
+  @keyframes menuLinkIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes noteIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
   }
 
   /* Loading mask */
   .boot {
     position: fixed; inset: 0; background: var(--bg); z-index: 9998;
     display: grid; place-items: center;
+    /* align-content centers the logo + word as one group; without it the
+       two auto rows would stretch to half the screen each. */
+    align-content: center;
+    gap: 16px;
     transition: opacity .6s ease, visibility .6s;
   }
   .boot.gone { opacity: 0; visibility: hidden; }
   .boot .word {
-    font-family: "Instrument Serif"; font-style: italic;
+    font-family: "Fraunces"; font-style: italic;
     font-size: 64px; color: var(--ink);
+  }
+  /* The monogram settles onto the title page just before "hello." —
+     the author's device stamped on the first leaf. */
+  .boot .boot-logo {
+    width: 44px; height: 44px;
+    color: var(--ink);
+    animation: bootLogoIn .9s ease .1s both;
+  }
+  @keyframes bootLogoIn {
+    from { opacity: 0; transform: translateY(8px) rotate(-5deg); }
+    to   { opacity: 1; transform: none; }
   }
 </style>
 
@@ -1023,11 +1699,11 @@
 </script>
 </head>
 <body>
-  <div class="boot" id="boot"><div class="word">hello.</div></div>
+  <div class="boot" id="boot"><span class="rd-mark boot-logo" aria-hidden="true"></span><div class="word">hello.</div></div>
   <div class="cursor" id="cursor"></div>
 
   <header class="nav">
-    <div class="mark"><em>Rituparna</em> De</div>
+    <div class="mark"><span class="rd-mark mark-logo" aria-hidden="true"></span><span><em>Rituparna</em> De</span></div>
     <nav class="center">
       <a href="#about" data-cursor="hover">About</a>
       <a href="#reflections" data-cursor="hover">Work</a>
@@ -1035,108 +1711,132 @@
       <a href="#hello" data-cursor="hover">Contact</a>
     </nav>
     <div class="right">
-      <a class="nav-resume" href="#" data-cursor="hover"><span>Download Resume ↓</span></a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/1420jdptkGl5bqj49o8rQGaM-YuCj9--9/view" target="_blank" rel="noreferrer" data-cursor="hover"><span>Download Resume ↓</span></a>
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="line"></span>
+        <span class="line"></span>
+      </button>
     </div>
   </header>
+
+  <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Site navigation">
+    <a href="#about"><span class="num">01</span>About</a>
+    <a href="#reflections"><span class="num">02</span>Work</a>
+    <a href="#whimsy"><span class="num">03</span>Whimsy</a>
+    <a href="#hello"><span class="num">04</span>Contact</a>
+    <a class="menu-resume" href="https://drive.google.com/file/d/1420jdptkGl5bqj49o8rQGaM-YuCj9--9/view" target="_blank" rel="noreferrer">Download Resume ↓</a>
+  </nav>
 
   <main id="app">
 
     <!-- ===== HERO ===== -->
     <section class="hero" id="hero" data-section="00">
       <div class="hero-top">
-        <span></span>
+        <span>Ch.00 — Title page</span>
         <span>Kolkata / Bangalore — IST · UTC+5:30</span>
       </div>
 
-      <div class="hero-main" id="hero-main">
-        <div class="hero-headline" id="hero-headline">
-          <div class="hero-row row-1">
+      <div class="hero-stage" id="hero-main">
+        <h1 class="hero-headline" id="hero-headline">
+          <div class="hero-row row-1" id="hero-row-1">
             <span class="h-word italic" data-h>
               <span class="egg" data-cursor="hover">Curious<span class="egg-underline"></span><span class="egg-label">insatiably so</span></span>
             </span>
             <span class="h-thin" data-h>first,</span>
           </div>
-          <div class="hero-row row-2">
-            <span class="h-thin" data-h>—and</span>
+          <div class="hero-row row-2" id="hero-row-2">
+            <span class="h-thin" data-h>— and</span>
             <span class="h-word sans" data-h>
               <span class="egg" data-cursor="hover">Builder<span class="egg-underline"></span><span class="egg-label">of products, processes, and very long Notion docs</span></span>
             </span>
             <span class="h-word italic" data-h>
-              <span class="accent">always.</span>
+              <span class="circled"><span class="accent">always.</span>
+                <svg class="scribble" id="scribble-always" viewBox="0 0 340 130" aria-hidden="true">
+                  <path d="M 62 18 C 160 2, 318 10, 328 58 C 336 100, 218 124, 116 118 C 34 113, 4 92, 10 60 C 16 28, 78 14, 148 12" />
+                </svg>
+              </span>
             </span>
           </div>
+        </h1>
+      </div>
+
+      <div class="hero-foot">
+        <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+          <span>keep scrolling — the plot thickens</span>
+          <svg class="scribble" viewBox="0 0 26 44">
+            <path d="M 13 3 C 10 12, 15 20, 12 32 L 13 40 M 5 32 C 8 36, 11 39, 13 41 C 16 38, 19 35, 21 31" />
+          </svg>
         </div>
 
-        <div class="hero-rule" aria-hidden="true">
-          <span class="hero-rule-line" id="hero-rule-line"></span>
-        </div>
-
-        <aside class="hero-context" id="hero-context">
-          <div class="kicker" data-hc>In brief</div>
+        <aside class="hero-margin" id="hero-context">
+         <!-- <p class="aside-note" data-hc>(the short version, for the busy reader)</p>  -->
           <p class="bio" data-hc>
-            <em>Product Management</em> professional with <em>5+ years</em> building enterprise IT solutions and platform products at the intersection of <em class="accent">physical operations</em> and <em>digital technology</em>.
+            <em>Product Management</em> professional with <em>7+ years</em> in enterprise IT, <em>5+ in product</em>, building platforms at the intersection of <em class="accent">physical operations</em> and <em>digital technology</em>.
           </p>
           <div class="meta" data-hc>
             <span class="dot"></span>
-            <span>Currently · Senior PM · Industrial software</span>
+            <span>Currently - Staff Product Manager at GE Vernova</span>
           </div>
         </aside>
       </div>
-
     </section>
 
     <!-- ===== ABOUT ===== -->
     <section class="full about" id="about" data-section="01">
+      <img class="ghost-img right" src="assets/rd-logo.png" alt="" aria-hidden="true" draggable="false">
       <div class="section-tag" data-reveal>
         <span class="num">01</span><span class="bar"></span><span>About</span>
       </div>
 
-      <div class="grid-12 about-grid">
-        <div class="about-portrait" data-reveal>
-          <img class="portrait-img" src="assets/portrait.png" alt="Portrait of Rituparna De" />
-        </div>
+      <div class="about-composition">
+        <h2 class="lede" data-reveal>
+          Translating ambiguous <em>physical-world</em> problems into digital systems people actually use.
+        </h2>
 
-        <div class="about-text">
-          <h2 class="lede" data-reveal>
-            Translating ambiguous <em>physical-world</em> problems to intuitive, scalable <em>digital systems</em> 
-          </h2>
+        <div class="about-row">
+          <figure class="about-portrait" data-reveal="wipe">
+            <span class="tape tape-1" aria-hidden="true"></span>
+            <span class="tape tape-2" aria-hidden="true"></span>
+            <span class="portrait-window">
+              <picture>
+                <source srcset="assets/portrait.webp" type="image/webp" />
+                <img class="portrait-img" src="assets/portrait.png" alt="Portrait of Rituparna De"
+                     width="900" height="1313" loading="lazy" decoding="async" />
+              </picture>
+            </span>
+            <figcaption class="photo-caption" aria-hidden="true">exhibit A: the author, mid-thought</figcaption>
+          </figure>
 
-          <p class="body" data-reveal>
-               I lead product for SmartShop — a platform used by 3,000+ operators across 9 sites and 3 continents to build and repair turbines that help 
-                generate nearly a quarter of the world’s electricity.
-            <br><br>
-
-                What I enjoy most in this role is translating ambiguity: turning a messy factory-floor workflow, a fragmented process, 
-                or an unspoken operational pain point into software that feels intuitive in the hands of someone busy, skeptical, wearing gloves, wanting to not look at a UI.
-            <br><br>
-
-                My path here has been winding — through 2 years in business intelligence, an MBA, enterprise systems, and years spent close to industrial operations. They all shaped 
-                the way I think about products: good product instinct doesn’t belong to one domain. The same principles that make consumer products feel effortless also matter deeply 
-                in industrial environments where people, data, and machines must work in sync. It's the instinct to identify complexity that does not need to get passed onto a user.
-              <br><br>
-
-                By day, I build systems that simplify industrial workflows by connecting 
-            <span class="egg" data-cursor="hover">machines<span class="egg-underline"></span><span class="egg-label">the ones that hum at 3 a.m.</span></span>,
-            <span class="egg" data-cursor="hover">data<span class="egg-underline"></span><span class="egg-label">it's just stories, really</span></span>, and
-            <span class="egg" data-cursor="hover">people<span class="egg-underline"></span><span class="egg-label">the actually hard part</span></span>
-                          <br><br>
-
-            Outside work, I’m drawn to the quieter side 
-                of systems thinking — writing, collecting observations, following curiosities, and noticing patterns across unlikely places. 
-                Because whether it’s software, stories, or life itself, I’m ultimately
-  interested in the same question: how do you make complicated things feel
-  simple without losing what makes them real?
-          </p>
+          <div class="about-text">
+            <p class="body" data-reveal>
+              Right now that means SmartShop — a platform 3,000+ operators across 9 sites and
+              3 continents use to build and repair the turbines behind nearly a quarter of the
+              world's electricity. The best part of the job: turning a messy factory-floor
+              workflow into software that feels obvious to someone busy, skeptical, and
+              wearing gloves.
+            </p>
+            <p class="body lead-in" data-reveal>
+              The road here was winding — two years in business intelligence, an MBA,
+              enterprise systems, and years spent close to the factory floor. Each turn
+              taught the same lesson:
+            </p>
+            <p class="sync-line" data-reveal>
+              <span class="egg" data-cursor="hover">people<span class="egg-underline"></span><span class="egg-label">the actually hard part</span></span>,
+              <span class="egg" data-cursor="hover">data<span class="egg-underline"></span><span class="egg-label">it's just stories, really</span></span> &amp;
+              <span class="egg" data-cursor="hover">machines<span class="egg-underline"></span><span class="egg-label">the ones that hum at 3 a.m.</span></span>
+              must work in sync — and the complexity is mine to absorb, not the user's.
+            </p>
+          </div>
         </div>
 
         <div class="stats" data-reveal>
           <div class="stat">
             <div class="k">Currently</div>
-            <div class="v">Staff Product Manager<small>GE Vernova · Industrial software </small></div>
+            <div class="v">Staff Product Manager<small>GE Vernova · Industrial software</small></div>
           </div>
           <div class="stat">
             <div class="k">Experience</div>
-            <div class="v">07+ years <small>building 0→1 and 1→n</small></div>
+            <div class="v">7+ years<small>Enterprise IT · 5+ in product</small></div>
           </div>
           <div class="stat">
             <div class="k">MBA</div>
@@ -1152,62 +1852,82 @@
 
     <!-- ===== WORK (writing) ===== -->
     <section class="full reflections" id="reflections" data-section="02">
+      <span class="ghost-num left" aria-hidden="true">02</span>
       <div class="section-tag" data-reveal>
-        <span class="num">02</span><span class="bar"></span><span>Work · Writing</span>
+        <span class="num">02</span><span class="bar"></span><span>Work · Notes</span>
       </div>
 
       <div class="work-header" data-reveal>
         <h2>Notes on <em>building</em>, <em>shipping</em>, and <em>the messy in-between</em>.</h2>
-        <p class="work-desc">Mostly written between long factory visits and longer flights home. About a third of these are pinned drafts I'll get to eventually.</p>
+      <!--   <p class="work-desc">Mostly written between long factory visits and longer flights home. About a third of these are pinned drafts I'll get to eventually.</p>  -->
       </div>
 
       <!-- 3 visible cards; article 04 is queued for the carousel when ready -->
       <div class="work-grid">
 
-        <a class="work-card" href="https://open.substack.com/pub/rituparnade/p/from-paper-travelers-towards-zero" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
+        <a class="work-card cat-essay has-thumb" href="https://open.substack.com/pub/rituparnade/p/from-paper-travelers-towards-zero" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
           <div class="work-card-top">
-            <span class="work-card-category">Field Notes</span>
+            <span class="work-card-category">
+              <svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.4-5 6.8-8.3 6.8-11.4A6.8 6.8 0 1 0 5.2 10.6C5.2 13.7 7.6 17 12 22Z"/><circle cx="12" cy="10.4" r="2.3"/></svg>
+              Essay
+            </span>
             <span class="work-card-arrow">↗</span>
           </div>
-          <h3 class="work-card-title">From paper travelers towards zero-click traceability on manufacturing shop-floors</h3>
-          <div class="work-card-tags">
-            <span class="tag">Manufacturing IT</span>
-            <span class="tag">Digital Transformation</span>
+          <div class="work-card-thumb">
+            <img src="assets/essay-01-thumbnail.jpg" alt="Framework towards zero-click traceability on shop-floors — Crawl, Walk, Run, Fly stages" loading="lazy" decoding="async">
           </div>
-          <div class="work-card-image img-tomato">
-            <span class="tex"></span>
+          <h3 class="work-card-title">From paper travelers towards zero-click traceability on manufacturing shop-floors</h3>
+          <p class="work-card-dek">Retiring the paper clipboard across nine shop floors — and what gloved, skeptical operators taught us about trust.</p>
+          <div class="work-card-foot">
+            <div class="work-card-tags">
+              <span class="tag">Manufacturing IT</span>
+              <span class="tag">Digital Transformation</span>
+            </div>
             <span class="work-card-num">01</span>
           </div>
         </a>
 
-        <a class="work-card" href="#" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
+        <div class="work-card cat-study has-thumb is-soon" data-reveal>
           <div class="work-card-top">
-            <span class="work-card-category">Essay</span>
-            <span class="work-card-arrow">↗</span>
+            <span class="work-card-category">
+              <svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2.4-6.4L15 5l4 4-7.6 7.6L5 19Z"/><path d="M13 7l4 4"/></svg>
+              Case Study
+            </span>
+            <span class="work-card-soon">Coming soon</span>
           </div>
-          <h3 class="work-card-title">The quiet UX of the factory floor — designing for hands that aren't free</h3>
-          <div class="work-card-tags">
-            <span class="tag">Industrial UX</span>
-            <span class="tag">Field Research</span>
+          <div class="work-card-thumb">
+            <img src="assets/essay-02-thumbnail.jpg" alt="Commonplace app — a UI for the Margin Thinker" loading="lazy" decoding="async">
           </div>
-          <div class="work-card-image img-rice">
-            <span class="tex"></span>
+          <h3 class="work-card-title">Building Commonplace - an app for the Margin Thinkers in the world of fast consumption </h3>
+          <p class="work-card-dek">Designing for *The Margin Thinker* - someone who writes in margins, pauses while reading, keeps unfinished thoughts, revisits ideas, and prefers nuance over hot takes.
+            Save quotes, realisations &amp; create knowledge graphs over time. </p>
+          <div class="work-card-foot">
+            <div class="work-card-tags">
+              <span class="tag">Industrial UX</span>
+              <span class="tag">Field Research</span>
+            </div>
             <span class="work-card-num">02</span>
           </div>
-        </a>
+        </div>
 
-        <a class="work-card" href="#" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
+        <a class="work-card cat-field has-thumb" href="https://rituparnade.substack.com/p/patch-or-platform-deciding-what-to" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
           <div class="work-card-top">
-            <span class="work-card-category">Essay</span>
+            <span class="work-card-category">
+              <svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V8"/><path d="M17 20v-8"/></svg>
+              Field Notes
+            </span>
             <span class="work-card-arrow">↗</span>
           </div>
-          <h3 class="work-card-title">Roadmaps as fiction — writing futures the team will actually live in</h3>
-          <div class="work-card-tags">
-            <span class="tag">Product Craft</span>
-            <span class="tag">Leadership</span>
+          <div class="work-card-thumb">
+            <img src="assets/essay-03-patch-or-platform.png" alt="Table comparing three factory integration requests across the same three questions" loading="lazy" decoding="async">
           </div>
-          <div class="work-card-image img-ink">
-            <span class="tex"></span>
+          <h3 class="work-card-title">Patch or platform? Deciding what to build when every factory is different</h3>
+          <p class="work-card-dek">What building interfaces, integrations and service design for factories taught me about how and when to generalize.</p>
+          <div class="work-card-foot">
+            <div class="work-card-tags">
+              <span class="tag">Manufacturing IT</span>
+              <span class="tag">Product Craft</span>
+            </div>
             <span class="work-card-num">03</span>
           </div>
         </a>
@@ -1216,104 +1936,86 @@
 
       <div class="more" data-reveal>
         <span>More uploading soon</span>
-        <span class="right">Subscribe on Substack <span class="blink">→</span></span>
+        <a class="right" href="https://rituparnade.substack.com" target="_blank" rel="noreferrer" data-cursor="hover">Subscribe on Substack <span class="blink">→</span></a>
       </div>
     </section>
 
     <!-- ===== WHIMSY ===== -->
     <section class="full whimsy" id="whimsy" data-section="03">
       <div class="section-tag" data-reveal>
-        <span class="num">03</span><span class="bar"></span><span>Whimsy · The non-work tray</span>
+        <span class="num">03</span><span class="bar"></span><span>Whimsy · Trails</span>
       </div>
 
-      <div class="whimsy-grid">
-        <div class="whimsy-left">
-          <h2 class="whimsy-headline" data-reveal>
-            <span class="bold">Serial</span> <span class="ital">scribbler,</span><br />
-            <span class="bold">Trinket</span> <span class="ital">collector.</span>
-          </h2>
-          <p class="whimsy-body" data-reveal>
-            As I walk-through life following crumbs — </em>a broken workflow</em> on a factory floor, a messy dataset with no significant conclusion, a half-formed argument with a friend 
-            (a human? a bird? an LLM or my own mind) - What unsettles me is rarely the thing itself, but the shape it belongs to. So I collect. I scribble. I connect ideas that 
-            don’t obviously belong together until the picture holds.
+      <header class="whimsy-head">
+        <h2 class="whimsy-headline" data-reveal>Work is only one compartment of the <em>tray</em>.</h2>
+        <p class="whimsy-kicker" data-reveal>— the rest of me, plated: serial scribbler, trinket collector</p>
+      </header>
 
-<br /><br />Alongside is a bento of those pursuits — Some nourish curiosity, some sharpen perspective, some simply make life feel more alive.
-
-<br /><br />Together, they help me make the complicated feel simple without sanding away what makes it real.
-          </p>
-
-          <div class="chip-row" role="tablist" aria-label="Compartments" id="chip-row"></div>
-
-          <p class="whimsy-body" id="whimsy-sub" style="min-height: 0; margin-bottom: 16px; font-size: 14px; max-width: 42ch;"></p>
-
-          <a class="whimsy-handle" id="whimsy-link" href="#" target="_blank" rel="noreferrer" data-cursor="hover">
-            <span id="whimsy-link-label"></span>
-            <span class="arr">↗</span>
-          </a>
-
-          <div class="pagination-dots" aria-hidden="true" id="pagination-dots"></div>
-        </div>
-
-        <div style="position: relative; display: flex; align-items: center; justify-content: center; min-height: 0;">
-          <div class="bento" id="bento" data-reveal>
-            <img class="bento-bg" src="assets/bento/Bento_bg.svg" alt="" aria-hidden="true">
+      <div class="whimsy-stage">
+        <div class="bento-wrap">
+          <div class="bento" id="bento">
+            <img loading="lazy" decoding="async" class="bento-bg" src="assets/bento/Bento_bg.svg" alt="" aria-hidden="true">
             <button class="cell cell-01" type="button" data-i="0" data-cursor="hover" aria-label="Staples — Write">
-              <img class="food" src="assets/bento/Rice2_default.svg" data-default="assets/bento/Rice2_default.svg" data-hover="assets/bento/Rice2_hover.svg" alt="">
+              <img loading="lazy" decoding="async" class="food food-default" src="assets/bento/Rice2_default.svg" alt="">
+              <img loading="lazy" decoding="async" class="food food-hover" src="assets/bento/Rice2_hover.svg" alt="">
               <span class="grp-tag">01 / Staples</span>
               <span class="verb-tag">Write</span>
             </button>
             <button class="cell cell-02" type="button" data-i="1" data-cursor="hover" aria-label="Mains — Build">
-              <img class="food" src="assets/bento/Egg+Chicken_default.svg" data-default="assets/bento/Egg+Chicken_default.svg" data-hover="assets/bento/Egg+Chicken_hover.svg" alt="">
-              <span class="grp-tag">05 / Mains</span>
+              <img loading="lazy" decoding="async" class="food food-default" src="assets/bento/Egg+Chicken_default.svg" alt="">
+              <img loading="lazy" decoding="async" class="food food-hover" src="assets/bento/Egg+Chicken_hover.svg" alt="">
+              <span class="grp-tag">02 / Mains</span>
               <span class="verb-tag">Build</span>
             </button>
             <button class="cell cell-03" type="button" data-i="2" data-cursor="hover" aria-label="Sides — Read">
-              <img class="food" src="assets/bento/Salad_default.svg" data-default="assets/bento/Salad_default.svg" data-hover="assets/bento/Salad_hover.svg" alt="">
-              <span class="grp-tag">02 / Sides</span>
+              <img loading="lazy" decoding="async" class="food food-default" src="assets/bento/Salad_default.svg" alt="">
+              <img loading="lazy" decoding="async" class="food food-hover" src="assets/bento/Salad_hover.svg" alt="">
+              <span class="grp-tag">03 / Sides</span>
               <span class="verb-tag">Read</span>
             </button>
             <button class="cell cell-04" type="button" data-i="3" data-cursor="hover" aria-label="Greens — Wander">
-              <img class="food" src="assets/bento/Veggies_default.svg" data-default="assets/bento/Veggies_default.svg" data-hover="assets/bento/Veggies_hover.svg" alt="">
+              <img loading="lazy" decoding="async" class="food food-default" src="assets/bento/Veggies_default.svg" alt="">
+              <img loading="lazy" decoding="async" class="food food-hover" src="assets/bento/Veggies_hover.svg" alt="">
               <span class="grp-tag">04 / Greens</span>
               <span class="verb-tag">Wander</span>
             </button>
             <button class="cell cell-05" type="button" data-i="4" data-cursor="hover" aria-label="Sweets — Collect">
-              <img class="food" src="assets/bento/Fruits+Chocolate_default.svg" data-default="assets/bento/Fruits+Chocolate_default.svg" data-hover="assets/bento/Fruits+Chocolate_hover.svg" alt="">
-              <span class="grp-tag">03 / Sweets</span>
+              <img loading="lazy" decoding="async" class="food food-default" src="assets/bento/Fruits+Chocolate_default.svg" alt="">
+              <img loading="lazy" decoding="async" class="food food-hover" src="assets/bento/Fruits+Chocolate_hover.svg" alt="">
+              <span class="grp-tag">05 / Sweets</span>
               <span class="verb-tag">Collect</span>
             </button>
 
-            <div class="annotation" id="annotation">
-              <div class="head" id="annotation-head"></div>
-              <div id="annotation-sub"></div>
-              <span class="handle" id="annotation-handle"></span>
-              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 19L19 5M19 5H8M19 5v11" />
-              </svg>
-            </div>
           </div>
+          <p class="tray-hint" id="tray-hint" aria-hidden="true">(go on, poke the food — everything's edible)</p>
+          <div class="verb-chips" id="verb-chips" role="tablist" aria-label="Tray compartments"></div>
         </div>
+
+        <div class="whimsy-notes" id="whimsy-notes" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- ===== SAY HELLO ===== -->
     <section class="hello" id="hello" data-section="04">
       <div class="stage">
+        <p class="hello-pre" data-reveal>(this is the part where you)</p>
+        <div class="hello-heading-wrap">
         <h2 class="big" data-split>
           say <span class="sans">hello</span><span style="color: var(--accent);">.</span>
         </h2>
         <button class="email-btn" id="email-btn" data-cursor="hover">
-          <span>rituparna.de123@gmail.com</span>
+          <span id="email-btn-address"></span>
           <span aria-hidden>·</span>
           <span id="email-btn-action">Copy</span>
           <span class="copy-state">↩</span>
         </button>
+        </div>
       </div>
 
       <div class="hello-links" data-reveal>
         <div class="hello-links-kicker">Or find me on</div>
         <div class="hello-links-row">
-          <a class="hello-link" href="#" data-cursor="hover"><span>Resume ↓</span></a>
+          <a class="hello-link" href="https://drive.google.com/file/d/1420jdptkGl5bqj49o8rQGaM-YuCj9--9/view" target="_blank" rel="noreferrer" data-cursor="hover"><span>Resume ↓</span></a>
           <a class="hello-link" href="https://www.linkedin.com/in/rituparnade" target="_blank" rel="noreferrer" data-cursor="hover"><span>LinkedIn ↗</span></a>
           <a class="hello-link" href="https://rituparnade.substack.com" target="_blank" rel="noreferrer" data-cursor="hover"><span>Substack ↗</span></a>
         </div>
@@ -1324,8 +2026,8 @@
           <div class="marquee" id="marquee"></div>
         </div>
         <div class="footer">
-          <span>© 2026 — Designed &amp; built by Ritu</span>
-          <span class="center">Designed by Ritu, Built with Claude</span>
+          <span>© 2026 Rituparna De</span>
+          <span class="center"><span class="rd-mark footer-seal" aria-hidden="true"></span><span>Designed by Ritu, Built with Claude</span></span>
           <span class="right"><a href="#hero" data-cursor="hover">Back to top ↑</a></span>
         </div>
       </div>
@@ -1341,111 +2043,193 @@
   <script>
   /* ===== Whimsy compartment state ===== */
   const COMPARTMENTS = [
+    /* Numbering follows display order (chips left→right = tray reading
+       order TL→TR→BL→BM→BR) so the labels read 01–05 in sequence.
+       link.href === "#" marks a placeholder — the handle renders as plain
+       text (no arrow, not focusable) until a real destination exists. */
     {
       n: "01", group: "Staples", verb: "Write", swatch: "rice",
-      body: "Thinking out loud about products, systems, and the small art of building things that win. Long-form when an idea won't fit a tweet.",
+      body: "Thinking out loud about products, systems, and the art of building things that win.",
       link: { label: "@rituparnade.substack.com", href: "https://rituparnade.substack.com" },
-      note: { head: "This site started as a footnote.", sub: "Drafts live here first. Sundays only." },
+      note: { /* head: "This site started as a footnote.", sub: "Drafts live here first. Sundays only." */ },
     },
     /* index 1 → cell-02 (top-right): Mains */
     {
-      n: "05", group: "Mains", verb: "Build", swatch: "amber",
-      body: "Side projects nobody asked for. A weather dashboard for my balcony. A Notion template I'll never publish. This site. The ones that teach the most.",
+      n: "02", group: "Mains", verb: "Build", swatch: "amber",
+      body: "Side projects nobody asked for, but the ones that build and teach us with tinkering.", /* A weather dashboard for my balcony. A Notion template I'll never publish. This site. */
       link: { label: "github.com/rituparnade", href: "https://github.com/rituparnade" },
-      note: { head: "Done is a feature.", sub: "Ship the first draft." },
+      note: { head: "Side projects nobody asked for, but the ones that build and teach us with tinkering.", sub: "Ship the first draft." },
     },
     /* index 2 → cell-03 (bot-left): Sides */
     {
-      n: "02", group: "Sides", verb: "Read", swatch: "tomato",
-      body: "Building blocks. I read to relish and to build perspectives — fiction for texture, non-fiction for furniture. Annotations spill into Notion.",
+      n: "03", group: "Sides", verb: "Read", swatch: "tomato",
+      body: "I read to relish and build perspectives — fiction for texture, non-fiction for furniture - all fresh greens as food for thought.",
       link: { label: "@instagram.com/sideofbooks101", href: "https://instagram.com/sideofbooks101" },
       note: { head: "Currently: Range, How to Take Smart Notes.", sub: "Margin notes welcome." },
     },
-    /* index 3 → cell-04 (bot-mid): Greens — unchanged */
+    /* index 3 → cell-04 (bot-mid): Greens */
     {
       n: "04", group: "Greens", verb: "Wander", swatch: "greens",
       body: "Sundays in unfamiliar neighbourhoods. Long walks where the goal is to come home with one good photograph and nothing else — the quietest kind of research.",
-      link: { label: "35mm · mostly Kolkata", href: "#" },
+      link: { label: "@little-grey-riding-hood.blogspot.com", href: "https://little-grey-riding-hood.blogspot.com/" },
       note: { head: "Walk first, name later.", sub: "Best ideas arrive uninvited." },
     },
     /* index 4 → cell-05 (bot-right): Sweets */
     {
-      n: "03", group: "Sweets", verb: "Collect", swatch: "berry",
+      n: "05", group: "Sweets", verb: "Collect", swatch: "berry",
       body: "Trinkets with stories. Postcards, paper tickets, hotel keys, the small dense objects that don't fit a system but always make the cut on a moving day.",
-      link: { label: "shelf of small evidence", href: "#" },
+      link: { label: "shelf of small evidence", href: "https://shelf-of-small-evidence.framer.website/" },
       note: { head: "One drawer. Strictly.", sub: "Curation by editing." },
     },
   ];
 
-  let active = 0;
+  let active = -1; // -1 so the initial setActive(0) isn't a no-op
+  let pinned = -1; // the item chosen by a tap/click, as opposed to previewed
 
-  function renderChips() {
-    const row = document.getElementById("chip-row");
-    row.innerHTML = "";
-    COMPARTMENTS.forEach((k, j) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-pressed", String(j === active));
-      btn.className = "chip";
-      btn.setAttribute("data-cursor", "hover");
-      btn.innerHTML =
-        '<span class="swatch ' + k.swatch + '"></span>' +
-        '<span class="grp">' + k.n + '/ ' + k.group.toUpperCase() + '</span>' +
-        '<span class="verb">' + k.verb + '</span>';
-      btn.addEventListener("click", () => setActive(j));
-      row.appendChild(btn);
-    });
+  // Build the five sticky notes once, from the single COMPARTMENTS source
+  // of truth. Each note is parked in a corner via its note-N class; only
+  // the active one is shown (CSS .is-shown).
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function renderNotes() {
+    const wrap = document.getElementById("whimsy-notes");
+    wrap.innerHTML = COMPARTMENTS.map((c, j) => {
+      const ph = !c.link.href || c.link.href === "#";
+      const linkAttrs = ph ? "" : ' href="' + c.link.href + '" target="_blank" rel="noreferrer"';
+      // A compartment without note copy (e.g. 01's is commented out) simply
+      // has no quote line — never render "undefined".
+      const quoteText = [c.note.head, c.note.sub].filter(Boolean).join(" ");
+      const quoteHTML = quoteText ? '<p class="note-quote">“' + esc(quoteText) + '”</p>' : '';
+      return (
+        '<aside class="whimsy-note note-' + j + '" data-note="' + j + '">' +
+          '<span class="note-pin" aria-hidden="true"></span>' +
+          '<div class="note-k"><span>' + c.n + ' / 05</span><span>' + esc(c.group.toUpperCase()) + '</span></div>' +
+          '<h3 class="note-verb">' + esc(c.verb) + '</h3>' +
+          '<p class="note-body">' + esc(c.body) + '</p>' +
+          quoteHTML +
+          '<a class="whimsy-handle note-link' + (ph ? ' is-static' : '') + '"' + linkAttrs + ' data-cursor="hover">' +
+            '<span>' + esc(c.link.label) + '</span><span class="arr">↗</span>' +
+          '</a>' +
+        '</aside>'
+      );
+    }).join("");
   }
 
-  function renderDots() {
-    const dots = document.getElementById("pagination-dots");
-    dots.innerHTML = "";
-    COMPARTMENTS.forEach((_, j) => {
-      const i = document.createElement("i");
-      if (j === active) i.className = "on";
-      dots.appendChild(i);
-    });
+  // The docked verb index. role="tab" chips, built from the same source of
+  // truth as the notes so the two can never drift.
+  function renderChips() {
+    const wrap = document.getElementById("verb-chips");
+    if (!wrap) return;
+    wrap.innerHTML = COMPARTMENTS.map((c, j) =>
+      '<button class="verb-chip" type="button" role="tab" aria-selected="false" data-j="' + j + '" data-cursor="hover">' +
+        '<span class="n">' + c.n + '</span><span>' + esc(c.verb) + '</span>' +
+      '</button>'
+    ).join("");
   }
 
   function setActive(j) {
+    if (j === active) return; // hover-after-click etc. — nothing to do
     active = j;
-    const c = COMPARTMENTS[j];
-    // chips
-    document.querySelectorAll("#chip-row .chip").forEach((el, k) => {
-      el.setAttribute("aria-pressed", String(k === j));
+    pinned = -1; // a different note is showing, so the next tap starts over
+    // show only the hovered compartment's note
+    document.querySelectorAll("#whimsy-notes .whimsy-note").forEach((el, k) => {
+      el.classList.toggle("is-shown", k === j);
     });
-    // dots
-    document.querySelectorAll("#pagination-dots i").forEach((el, k) => {
-      el.className = k === j ? "on" : "";
-    });
-    // body
-    document.getElementById("whimsy-sub").textContent = c.body;
-    // link
-    const link = document.getElementById("whimsy-link");
-    link.href = c.link.href;
-    document.getElementById("whimsy-link-label").textContent = c.link.label;
-    // bento active state — toggle .active AND swap the food image to its
-    // hover variant for the active cell (instant swap, MVP). Other cells
-    // reset to their default variant.
+    // bento active state — the default/hover art cross-fade is pure CSS
     document.querySelectorAll("#bento .cell").forEach((el, k) => {
-      const isActive = k === j;
-      el.classList.toggle("active", isActive);
-      const food = el.querySelector(".food");
-      if (food) {
-        const next = isActive ? food.dataset.hover : food.dataset.default;
-        if (next && food.getAttribute("src") !== next) food.setAttribute("src", next);
-      }
+      el.classList.toggle("active", k === j);
     });
-    // annotation
-    document.getElementById("annotation-head").textContent = c.note.head;
-    document.getElementById("annotation-sub").textContent = c.note.sub;
-    document.getElementById("annotation-handle").textContent = c.link.label;
+    // verb chips mirror the same selection (two-way: poking a food lights
+    // its chip, tapping a chip lights its food)
+    document.querySelectorAll("#verb-chips .verb-chip").forEach((el, k) => {
+      el.classList.toggle("on", k === j);
+      el.setAttribute("aria-selected", String(k === j));
+    });
   }
 
-  function bindBentoHover() {
+  // Mobile: the note renders BELOW the ~54svh tray, often outside the
+  // viewport — a tap that appears to do nothing teaches "not interactive".
+  // Nudge it into view, but only for taps (never page load or the tour).
+  function revealNote() {
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    const note = document.querySelector("#whimsy-notes .whimsy-note.is-shown");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    note?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+  }
+
+  // First tap/click shows the note, the second follows its link. `direct`
+  // skips the first step when the note was already previewed on purpose.
+  // "Already active" alone is not enough: taps emit an emulated mouseenter
+  // before the click, and 01 is active from page load.
+  function commit(j, direct) {
+    cancelTour();
+    if (pinned !== j && !(direct && active === j)) {
+      setActive(j);
+      pinned = j;
+      revealNote();
+      return;
+    }
+    const href = COMPARTMENTS[j].link.href;
+    if (href && href !== "#") window.open(href, "_blank", "noopener");
+  }
+
+  // Hover previews (after a short intent delay on the food, so sweeping the
+  // mouse across the tray doesn't churn the panel); keyboard focus previews
+  // too. Pointer focus is ignored — it lands just before the click.
+  function bindBentoCells() {
+    const HOVER_INTENT_MS = 100;
+    const previewOnKeyboardFocus = (el, j) => el.addEventListener("focus", () => {
+      cancelTour();
+      if (el.matches(":focus-visible")) setActive(j);
+    });
+
     document.querySelectorAll("#bento .cell").forEach((el, k) => {
-      el.addEventListener("mouseenter", () => setActive(k));
+      let intent = null;
+      let pointer = "";
+      el.addEventListener("pointerdown", (e) => { pointer = e.pointerType; });
+      el.addEventListener("mouseenter", () => {
+        cancelTour();
+        intent = setTimeout(() => setActive(k), HOVER_INTENT_MS);
+      });
+      el.addEventListener("mouseleave", () => clearTimeout(intent));
+      previewOnKeyboardFocus(el, k);
+      el.addEventListener("click", (e) => {
+        clearTimeout(intent);
+        // detail 0 = keyboard; mouse users have already hovered the food
+        commit(k, e.detail === 0 || pointer === "mouse");
+      });
+    });
+
+    document.querySelectorAll("#verb-chips .verb-chip").forEach((el) => {
+      const j = Number(el.dataset.j);
+      el.addEventListener("mouseenter", () => { cancelTour(); setActive(j); });
+      previewOnKeyboardFocus(el, j);
+      el.addEventListener("click", (e) => commit(j, e.detail === 0));
+    });
+  }
+
+  // ---- Synced intro tour ----
+  // Once the tray has assembled, walk through the compartments so the whole
+  // system demonstrates itself in lockstep: food swells, chip lights, note
+  // slides in — together, one beat each — then settles back on 01. This
+  // replaces the earlier roll-call where the foods waved while note 01 sat
+  // frozen (the states were out of sync). Cancelled by cancelTour() on the
+  // first real interaction; never runs under reduced motion.
+  let tourTimers = [];
+  let tourCancelled = false;
+  function cancelTour() {
+    tourCancelled = true;
+    tourTimers.forEach((t) => clearTimeout(t));
+    tourTimers = [];
+  }
+  function runTour() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    tourCancelled = false;
+    const order = [1, 2, 3, 4, 0]; // 01 already open; end back home
+    const STEP_MS = 900;
+    order.forEach((j, i) => {
+      tourTimers.push(setTimeout(() => {
+        if (!tourCancelled) setActive(j);
+      }, STEP_MS * (i + 1)));
     });
   }
 
@@ -1464,27 +2248,128 @@
     m.innerHTML = html;
   }
 
+  // Single source of truth for the address — button label and clipboard
+  // payload can never drift apart.
+  const EMAIL = "rituparna.de123@gmail.com";
+
   function wireEmailCopy() {
     const btn = document.getElementById("email-btn");
     const action = document.getElementById("email-btn-action");
-    const email = "rituparna.de123@gmail.com";
-    btn.addEventListener("click", () => {
-      navigator.clipboard?.writeText(email);
+    document.getElementById("email-btn-address").textContent = EMAIL;
+    const showCopied = () => {
       btn.classList.add("copied");
       action.textContent = "Copied";
       setTimeout(() => {
         btn.classList.remove("copied");
         action.textContent = "Copy";
       }, 1600);
+    };
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        showCopied();
+      } catch {
+        // Clipboard API unavailable (http, permissions) — legacy fallback.
+        const ta = document.createElement("textarea");
+        ta.value = EMAIL;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        if (ok) showCopied();
+      }
     });
   }
 
-  // Initialise static content before load animations kick in
+  // Touch devices never fire the eggs' hover reveal — a tap toggles the
+  // handwritten caption instead (one egg open at a time, auto-dismisses).
+  function wireEggTaps() {
+    if (!window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+    let hideTimer = null;
+    document.querySelectorAll(".egg").forEach((egg) => {
+      egg.addEventListener("click", () => {
+        const wasShown = egg.classList.contains("egg-show");
+        document.querySelectorAll(".egg.egg-show").forEach((el) => el.classList.remove("egg-show"));
+        clearTimeout(hideTimer);
+        if (!wasShown) {
+          egg.classList.add("egg-show");
+          hideTimer = setTimeout(() => egg.classList.remove("egg-show"), 2200);
+        }
+      });
+    });
+  }
+
+  // Position dots for the mobile work drawer. Built for every viewport but
+  // only displayed under 900px (CSS); each dot snaps its card into view.
+  function wireWorkCarousel() {
+    const grid = document.querySelector(".work-grid");
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll(".work-card"));
+    if (cards.length < 2) return;
+
+    const dots = document.createElement("div");
+    dots.className = "work-dots";
+    cards.forEach((card, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Go to card " + (i + 1) + " of " + cards.length);
+      b.addEventListener("click", () =>
+        card.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" })
+      );
+      dots.appendChild(b);
+    });
+    grid.after(dots);
+
+    const btns = dots.querySelectorAll("button");
+    const update = () => {
+      // Active card = the one whose left edge sits nearest the snap line
+      // (the drawer's left padding).
+      const snapX = grid.getBoundingClientRect().left + 20;
+      let best = 0, bestD = Infinity;
+      cards.forEach((c, i) => {
+        const d = Math.abs(c.getBoundingClientRect().left - snapX);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      btns.forEach((b, i) => b.classList.toggle("on", i === best));
+    };
+    update();
+    grid.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  }
+
+  function wireMobileMenu() {
+    const burger = document.getElementById("nav-burger");
+    const menu = document.getElementById("mobile-menu");
+    const setOpen = (open) => {
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.hidden = !open;
+      // Lock the page behind the overlay while it's open.
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    };
+    burger.addEventListener("click", () => setOpen(menu.hidden));
+    // Close before the anchor navigates so the target section is scrollable.
+    menu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => setOpen(false))
+    );
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) setOpen(false);
+    });
+  }
+
+  // Initialise static content and interaction BEFORE the load handler —
+  // the bento must keep working even if a CDN script (Lenis/GSAP) fails
+  // and kills the load-time choreography.
+  renderNotes();
   renderChips();
-  renderDots();
   setActive(0);
+  bindBentoCells();
   buildMarquee();
   wireEmailCopy();
+  wireEggTaps();
+  wireWorkCarousel();
+  wireMobileMenu();
 
   /* ===== Scroll & choreography ===== */
   window.addEventListener("load", () => {
@@ -1497,6 +2382,55 @@
     setTimeout(() => {
       document.getElementById("boot")?.classList.add("gone");
     }, 350);
+
+    // Motion preferences + CDN health. If the user prefers reduced motion, or
+    // a CDN script failed to load, skip ALL choreography below — the page is
+    // fully visible and interactive without it (no content is CSS-hidden),
+    // and anchors fall back to native jumps.
+    const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const HAS_FX = !REDUCED &&
+      typeof gsap !== "undefined" &&
+      typeof ScrollTrigger !== "undefined" &&
+      typeof Lenis !== "undefined";
+
+    // ---- Custom cursor ---- (no library needed; skipped under reduced
+    // motion, where CSS restores the native cursor)
+    if (!REDUCED) {
+      const cursor = document.getElementById("cursor");
+
+      // Start the cursor dot at the exact pixel position of the "." in "hello."
+      // so it materialises there as the boot screen dissolves.
+      let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      const bootWord = document.querySelector(".boot .word");
+      if (bootWord?.firstChild?.nodeType === Node.TEXT_NODE) {
+        const range = document.createRange();
+        const text = bootWord.firstChild.textContent;          // "hello."
+        range.setStart(bootWord.firstChild, text.length - 1); // start of "."
+        range.setEnd(bootWord.firstChild, text.length);        // end of "."
+        const rect = range.getBoundingClientRect();
+        mx = rect.left + rect.width / 2;
+        my = rect.top  + rect.height / 2;
+      }
+      let cx = mx, cy = my;
+      window.addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
+      function tick() {
+        cx += (mx - cx) * 0.22;
+        cy += (my - cy) * 0.22;
+        if (cursor) cursor.style.transform = "translate(" + cx + "px, " + cy + "px) translate(-50%, -50%)";
+        requestAnimationFrame(tick);
+      }
+      tick();
+      document.addEventListener("mouseover", (e) => {
+        const t = e.target.closest("[data-cursor]");
+        cursor?.classList.remove("is-hover", "is-text");
+        if (!t) return;
+        const kind = t.getAttribute("data-cursor");
+        if (kind === "hover") cursor?.classList.add("is-hover");
+        if (kind === "text")  cursor?.classList.add("is-text");
+      });
+    }
+
+    if (!HAS_FX) return;
 
     // Lenis smooth scroll
     const lenis = new Lenis({
@@ -1540,33 +2474,42 @@
     let snapLock = false;
     const SNAP_DURATION = 0.85;
     const LOCK_BUFFER_MS = 120;
+    const EDGE_EPS = 4; // px tolerance for "at the section's top/bottom edge"
     // Trackpads emit a stream of small wheel events per swipe — hold this
     // gate open until the stream goes quiet so one swipe = one section.
     let wheelQuietTimer = null;
     let wheelStreamActive = false;
 
-    const closestIdx = () => {
-      const y = window.scrollY + 1; // bias slightly forward to avoid boundary flicker
+    // Which snap section currently owns the viewport top. A section taller than
+    // the viewport spans more than one screen, so we pick the LAST section whose
+    // top is at or above the current scroll position (not the nearest top).
+    const currentSectionIdx = () => {
+      const y = window.scrollY + 2; // small forward bias avoids boundary flicker
       const targets = getSnapTargets();
-      let best = 0, minD = Infinity;
-      targets.forEach((s, i) => {
-        const d = Math.abs(s.offsetTop - y);
-        if (d < minD) { minD = d; best = i; }
-      });
-      return best;
+      let idx = 0;
+      for (let i = 0; i < targets.length; i++) {
+        if (targets[i].offsetTop <= y) idx = i; else break;
+      }
+      return idx;
     };
 
-    const gotoIdx = (i) => {
-      const targets = getSnapTargets();
-      const j = Math.max(0, Math.min(targets.length - 1, i));
+    // Section geometry in document space + whether it overflows the viewport.
+    const sectionMetrics = (sec) => {
+      const top = sec.offsetTop;
+      const v = window.innerHeight;
+      // Scroll position that bottom-aligns the section in the viewport.
+      const bottom = Math.max(top, top + sec.offsetHeight - v);
+      return { top, v, bottom, overflows: sec.offsetHeight > v + EDGE_EPS };
+    };
+
+    // Animate Lenis to an absolute scroll position (px) behind the shared lock.
+    const scrollToY = (y) => {
       snapLock = true;
-      // Safety net: if onComplete never fires (e.g., lenis short-circuits when
-      // target equals current position), release the lock anyway so the page
-      // doesn't get stuck in a snapLock=true state.
-      const safetyRelease = setTimeout(() => {
-        snapLock = false;
-      }, SNAP_DURATION * 1000 + 250);
-      lenis.scrollTo(targets[j], {
+      // Safety net: if onComplete never fires (e.g. lenis short-circuits when
+      // the target equals the current position), release the lock anyway so the
+      // page doesn't get stuck in snapLock = true.
+      const safetyRelease = setTimeout(() => { snapLock = false; }, SNAP_DURATION * 1000 + 250);
+      lenis.scrollTo(y, {
         duration: SNAP_DURATION,
         easing: (x) => 1 - Math.pow(1 - x, 3),
         onComplete: () => {
@@ -1576,20 +2519,56 @@
       });
     };
 
+    // Jump straight to a section by index (used by Home / End keys).
+    const gotoIdx = (i) => {
+      const targets = getSnapTargets();
+      const j = Math.max(0, Math.min(targets.length - 1, i));
+      scrollToY(targets[j].offsetTop);
+    };
+
+    // One gesture = one step. If the current section is taller than the viewport
+    // we page THROUGH it (~one screenful, clamped to the section's edges) before
+    // snapping to the neighbouring section — so no content is ever unreachable.
+    const PAGE_FACTOR = 0.88; // overlap a sliver between screenfuls for continuity
+    // Don't bother paging to reveal a residual smaller than the section's bottom
+    // padding (48px) — that's empty padding, not content. Snap onward instead so
+    // a section that only just overflows doesn't cost a near-useless "dead" tick.
+    const RESIDUAL_MIN = 48;
     const step = (dir) => {
       if (snapLock) return;
       const targets = getSnapTargets();
-      const cur = closestIdx();
-      const next = Math.max(0, Math.min(targets.length - 1, cur + dir));
-      // No-op when already at the boundary section — calling scrollTo to the
-      // current position would short-circuit lenis and leak snapLock=true.
-      if (next === cur) return;
-      gotoIdx(next);
+      const idx = currentSectionIdx();
+      const m = sectionMetrics(targets[idx]);
+      const y = window.scrollY;
+      const pageBy = Math.round(m.v * PAGE_FACTOR);
+
+      if (dir > 0) {
+        if (m.overflows && (m.bottom - y) > RESIDUAL_MIN) {
+          // Meaningful content lies below — reveal the next screenful.
+          scrollToY(Math.min(m.bottom, y + pageBy));
+        } else if (idx < targets.length - 1) {
+          // At (or near) the section's end — snap to the next section's top.
+          scrollToY(targets[idx + 1].offsetTop);
+        }
+      } else {
+        if (m.overflows && (y - m.top) > RESIDUAL_MIN) {
+          // Meaningful content lies above — page back up a screenful.
+          scrollToY(Math.max(m.top, y - pageBy));
+        } else if (idx > 0) {
+          // At the section's top — go to the previous section, landing at its
+          // END if it overflows so you continue reading upward naturally.
+          const pm = sectionMetrics(targets[idx - 1]);
+          scrollToY(pm.overflows ? pm.bottom : pm.top);
+        }
+      }
     };
 
     // Wheel — intercept and translate to section steps on desktop.
     window.addEventListener("wheel", (e) => {
       if (!isDesktop()) return;
+      // Never hijack pinch-zoom (ctrl+wheel) or predominantly horizontal
+      // scrolling — those aren't page-navigation gestures.
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault();
       if (snapLock || wheelStreamActive) {
         // Refresh quiet timer so a continuous trackpad swipe stays gated.
@@ -1609,7 +2588,9 @@
       if (!isDesktop()) return;
       // Don't hijack typing in inputs / contenteditable.
       const t = e.target;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+      // Space must activate a focused button/link, not snap sections.
+      if (e.code === "Space" && t && t.closest && t.closest("button, a")) return;
       let handled = true;
       switch (e.code) {
         case "ArrowDown":
@@ -1630,7 +2611,26 @@
       if (handled) e.preventDefault();
     });
 
+    // ---- Scribble helper: hand-drawn strokes draw themselves ----
+    // stroke-dasharray/-offset = path length → animate offset to 0.
+    // Returns the tween so callers can sequence around it.
+    const drawScribble = (sel, vars = {}) => {
+      const paths = gsap.utils.toArray(sel + " path");
+      paths.forEach((p) => {
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+      return gsap.to(paths, {
+        strokeDashoffset: 0,
+        duration: 0.9,
+        ease: "power2.inOut",
+        ...vars,
+      });
+    };
+
     // ---- HERO entrance ----
+    // Typeset words rise from their masks; the handwritten ring is "drawn"
+    // around "always." only after the word has landed — ink follows type.
     const heroWords = document.querySelectorAll('#hero-headline [data-h]');
     gsap.set(heroWords, { yPercent: 110, opacity: 0 });
     gsap.to(heroWords, {
@@ -1640,42 +2640,44 @@
       stagger: 0.08,
       delay: 0.4,
     });
+    drawScribble("#scribble-always", { delay: 1.5, duration: 1.1 });
 
-    // Vertical rule draws downward — transformOrigin: top so it drips in
-    gsap.fromTo("#hero-rule-line",
-      { scaleY: 0, transformOrigin: "top center" },
-      { scaleY: 1, duration: 1.4, ease: "expo.out", delay: 0.7 }
-    );
-
-    // Bio block fades up after the headline finishes
+    // Bio margin-note fades up after the headline finishes
     const heroBioBits = document.querySelectorAll('#hero-context [data-hc]');
     gsap.set(heroBioBits, { y: 18, opacity: 0 });
     gsap.to(heroBioBits, {
       y: 0, opacity: 1,
       duration: 1.0, ease: "expo.out",
-      stagger: 0.12, delay: 1.15,
+      stagger: 0.12, delay: 1.35,
     });
 
-    // Hero parallax on scroll — whole middle row moves together
-    gsap.to("#hero-main", {
-      yPercent: -18,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
+    // Scroll cue: arrow draws in last, then the whole cue idles with a
+    // gentle handwritten bob.
+    gsap.set("#scroll-cue", { opacity: 0 });
+    gsap.to("#scroll-cue", { opacity: 1, duration: 0.8, delay: 2.0 });
+    drawScribble("#scroll-cue .scribble", { delay: 2.1, duration: 0.7 });
+    gsap.to("#scroll-cue .scribble", {
+      y: 5, repeat: -1, yoyo: true, duration: 0.9,
+      ease: "sine.inOut", delay: 2.8,
+    });
+
+    // Hero exit — the two headline rows slide apart horizontally (the
+    // title page "tearing" open) while the whole stage drifts up and fades.
+    gsap.to("#hero-row-1", {
+      xPercent: -9, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+    });
+    gsap.to("#hero-row-2", {
+      xPercent: 9, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
     });
     gsap.to("#hero-main", {
-      opacity: 0.15,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#hero",
-        start: "top top",
-        end: "bottom 30%",
-        scrub: true,
-      },
+      yPercent: -14, opacity: 0.1, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom 25%", scrub: true },
+    });
+    gsap.to(".hero-foot", {
+      opacity: 0, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "40% top", scrub: true },
     });
 
     // ---- generic reveal ----
@@ -1685,14 +2687,111 @@
     // viewport when the section snaps in), leaving them stuck at opacity:0
     // until the user scrolled past and back.
     document.querySelectorAll("[data-reveal]").forEach((el) => {
+      // Portrait: a curtain wipe downward instead of the standard fade-up.
+      if (el.getAttribute("data-reveal") === "wipe") {
+        gsap.fromTo(el,
+          { clipPath: "inset(0 0 100% 0)" },
+          {
+            clipPath: "inset(0 0 0% 0)", duration: 1.3, ease: "expo.inOut",
+            scrollTrigger: { trigger: el, start: "top 92%" },
+          }
+        );
+        return;
+      }
+      // Work cards are animated as a coordinated group below — skip them here
+      // so the generic fade-up does not fight the stagger timeline.
+      if (el.classList.contains("work-card")) return;
+
       gsap.fromTo(el,
         { opacity: 0, y: 32 },
         {
           opacity: 1, y: 0, duration: 1.1, ease: "expo.out",
-          scrollTrigger: { trigger: el, start: "top 95%" },
+          // .more rests in the bottom 5% of a snapped desktop section, so its
+          // own "top 95%" never fires there: reveal it with the cards instead.
+          scrollTrigger: el.classList.contains("more")
+            ? { trigger: ".work-grid", start: "top 60%" }
+            : { trigger: el, start: "top 95%" },
         }
       );
     });
+
+    // ---- Work cards: coordinated messy→tidy entrance ----
+    // The snap system uses Lenis.scrollTo() — Lenis manages its own virtual
+    // scroll position and fires lenis.on("scroll", {scroll}) on every frame.
+    // We listen to that directly: when scroll reaches within 30px of the
+    // section's offsetTop the snap is nearly settled and all cards are in
+    // the viewport, so we fire the stagger timeline exactly once.
+    (function () {
+      const section = document.querySelector("#reflections");
+      const grid    = document.querySelector(".work-grid");
+      if (!section || !grid) return;
+      const cards = gsap.utils.toArray(".work-card", grid);
+      if (!cards.length) return;
+
+      // Entry angles exactly match the reference site (ritupd.netlify.app):
+      // alternating ±2.2° — even-index cards lean left, odd lean right.
+      // y: 54 also matches the reference `{ opacity: 0, y: 54, rotation: tilt }`.
+      const entryRots = cards.map((_, i) => (i % 2 === 0) ? -2.2 : 2.2);
+
+      // Mobile: cards live in a horizontal snap scroller (overflow-y hidden),
+      // so the y:54 tilt entrance would clip against the drawer's edge.
+      // They slide in from the right instead — the same direction the
+      // drawer itself scrolls, priming the swipe gesture.
+      const MOBILE_ENTRY = window.matchMedia("(max-width: 900px)").matches;
+
+      // Immediately park cards in their hidden entry state.
+      cards.forEach((card, i) =>
+        gsap.set(card, MOBILE_ENTRY
+          ? { opacity: 0, x: 36 }
+          : { opacity: 0, y: 54, rotation: entryRots[i] })
+      );
+
+      let played = false;
+      const playCards = () => {
+        if (played) return;
+        played = true;
+        // Single gsap.to with built-in stagger — avoids timeline position offsets
+        // which are sensitive to the first-frame delta spike that occurs when
+        // lagSmoothing(0) is active and IO fires on a freshly-loaded page.
+        // delay:0.1 gives the GSAP ticker one stable tick before the animation
+        // starts, so all three cards begin from their correct gsap.set state.
+        gsap.to(cards, MOBILE_ENTRY
+          ? {
+              opacity: 1,
+              x: 0,
+              duration: 0.9,
+              ease: "expo.out",
+              stagger: 0.12,
+              delay: 0.1,
+              clearProps: "transform",
+            }
+          : {
+              opacity: 1,
+              y: 0,
+              rotation: 0,             // land completely straight, matching reference site
+              duration: 1.15,          // identical to ritupd.netlify.app
+              ease: "expo.out",        // identical to ritupd.netlify.app
+              stagger: 0.13,           // 130 ms between each card
+              delay: 0.1,              // stabilise ticker before first frame fires
+              clearProps: "transform", // hand transform back to CSS so hover works
+            });
+      };
+
+      // Single trigger: IntersectionObserver watches actual viewport visibility,
+      // independent of how scroll got there — browser restore on refresh,
+      // Lenis snap navigation, keyboard, or any other path.
+      // threshold:0.5 fires once the section is half visible (cards in view).
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          playCards();
+        }
+      }, { threshold: 0.5 });
+      io.observe(section);
+    })();
+
+
+
 
     // ---- split (per-word) ----
     document.querySelectorAll("[data-split]").forEach((el) => {
@@ -1747,6 +2846,77 @@
       }
     });
 
+    // ---- Depth layers (parallax) ----
+    // Ghost chapter numerals drift slower than the page — background
+    // landmarks at a different depth. The portrait breathes inside its
+    // window (it has 12% vertical bleed to cover the drift).
+    gsap.utils.toArray(".ghost-num, .ghost-img").forEach((el) => {
+      gsap.fromTo(el,
+        { yPercent: 14 },
+        { yPercent: -14, ease: "none",
+          scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } }
+      );
+    });
+    const portraitImg = document.querySelector(".about-portrait .portrait-img");
+    if (portraitImg) {
+      gsap.fromTo(portraitImg,
+        { yPercent: -4.5 },
+        { yPercent: 4.5, ease: "none",
+          scrollTrigger: { trigger: ".about-portrait", start: "top bottom", end: "bottom top", scrub: true } }
+      );
+    }
+
+    // ---- Nav inversion over the night chapter ----
+    // 64px ≈ the nav bar's height; toggle when the dark section passes
+    // underneath it in either direction.
+    ScrollTrigger.create({
+      trigger: "#reflections",
+      start: "top 64px",
+      end: "bottom 64px",
+      onToggle: (self) =>
+        document.querySelector(".nav")?.classList.toggle("over-dark", self.isActive),
+    });
+
+    // ---- Bento assembly ----
+    // The section's signature beat: the empty tray fades in, then the five
+    // foods drop into their compartments one by one (slight tumble, settles
+    // with a bounce), the index card lands beside it, and the handwritten
+    // hint appears last. clearProps hands the cells back to CSS afterward
+    // so the .active scale/lift transform works untouched.
+    const bentoCells = gsap.utils.toArray("#bento .cell");
+    const tumble = [-7, 6, -5, 8, -6];
+
+    // Kick the synced tour once the tray has assembled — but only the first
+    // time the section is reached (a scroll-up-and-back mustn't re-trigger
+    // a demo the visitor has already seen or dismissed).
+    let tourStarted = false;
+    const maybeTour = () => {
+      if (tourStarted) return;
+      tourStarted = true;
+      runTour();
+    };
+
+    gsap.timeline({
+      scrollTrigger: { trigger: "#whimsy", start: "top 60%" },
+    })
+      .fromTo("#bento .bento-bg",
+        { opacity: 0, scale: 0.965 },
+        { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" })
+      .fromTo(bentoCells,
+        { opacity: 0, y: -70, rotation: (i) => tumble[i % tumble.length] },
+        { opacity: 1, y: 0, rotation: 0, duration: 0.85, ease: "back.out(1.6)",
+          stagger: 0.11, clearProps: "transform,opacity" },
+        "-=0.25")
+      .fromTo("#whimsy-notes",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.6 },
+        "-=0.3")
+      .fromTo(["#tray-hint", "#verb-chips"],
+        { opacity: 0 },
+        { opacity: 1, duration: 0.6, stagger: 0.08 },
+        "-=0.3")
+      .call(maybeTour, null, "+=0.35");
+
     // ---- Marquee loop ----
     const marquee = document.getElementById("marquee");
     if (marquee) {
@@ -1759,43 +2929,6 @@
       marquee.parentElement.addEventListener("mouseenter", () => tl.timeScale(0.2));
       marquee.parentElement.addEventListener("mouseleave", () => tl.timeScale(1));
     }
-
-    // ---- Custom cursor ----
-    const cursor = document.getElementById("cursor");
-
-    // Start the cursor dot at the exact pixel position of the "." in "hello."
-    // so it materialises there as the boot screen dissolves.
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    const bootWord = document.querySelector(".boot .word");
-    if (bootWord?.firstChild?.nodeType === Node.TEXT_NODE) {
-      const range = document.createRange();
-      const text = bootWord.firstChild.textContent;          // "hello."
-      range.setStart(bootWord.firstChild, text.length - 1); // start of "."
-      range.setEnd(bootWord.firstChild, text.length);        // end of "."
-      const rect = range.getBoundingClientRect();
-      mx = rect.left + rect.width / 2;
-      my = rect.top  + rect.height / 2;
-    }
-    let cx = mx, cy = my;
-    window.addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
-    function tick() {
-      cx += (mx - cx) * 0.22;
-      cy += (my - cy) * 0.22;
-      if (cursor) cursor.style.transform = "translate(" + cx + "px, " + cy + "px) translate(-50%, -50%)";
-      requestAnimationFrame(tick);
-    }
-    tick();
-    document.addEventListener("mouseover", (e) => {
-      const t = e.target.closest("[data-cursor]");
-      cursor?.classList.remove("is-hover", "is-text");
-      if (!t) return;
-      const kind = t.getAttribute("data-cursor");
-      if (kind === "hover") cursor?.classList.add("is-hover");
-      if (kind === "text")  cursor?.classList.add("is-text");
-    });
-
-    // Wire bento hover after content is in
-    bindBentoHover();
 
     // ScrollTrigger refresh after fonts load (initial calibration)
     document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
