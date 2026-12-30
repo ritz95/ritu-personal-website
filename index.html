@@ -217,7 +217,7 @@
     padding: 22px 36px;
     pointer-events: none;
     color: var(--ink);
-    background: rgba(243, 238, 228, 0.82);
+    background: rgba(243, 238, 228, 0.94);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
@@ -255,9 +255,12 @@
   .nav-resume:hover::before { transform: translateY(0); }
   .nav-resume > * { position: relative; z-index: 1; }
 
-  /* Nav inverts while passing over the night chapter (JS toggles it). */
-  .nav { transition: background .45s ease, color .45s ease; }
-  .nav.over-dark { background: rgba(27, 23, 18, 0.82); color: var(--cream); }
+  /* Nav inverts while passing over the night chapter (JS toggles it). The
+     switch is quick and the bar nearly solid: a slow fade, or the other
+     chapter showing through, reads as a washed-out grey bar. */
+  .nav { transition: background .15s ease, color .15s ease; }
+  .nav.over-dark { background: rgba(27, 23, 18, 0.94); color: var(--cream); }
+  .nav.over-tray { background: rgba(235, 228, 213, 0.94); } /* --bg-2, the Whimsy paper */
   .nav.over-dark .center a { color: var(--cream); }
   .nav.over-dark .center a::after { background: var(--cream); }
   .nav.over-dark .nav-resume { color: var(--cream); border-color: var(--cream); }
@@ -1658,11 +1661,24 @@
     .whimsy-kicker { transform: rotate(-1deg); }
     .bento { width: min(88vw, 54svh); }
     .tray-hint { font-size: 17px; margin-top: 8px; }
+    /* Dark backing: cream lettering straight on white rice or egg can't be read. */
+    .cell .verb-tag {
+      bottom: 5%; left: 5%;
+      padding: 1px 8px 2px; border-radius: 999px;
+      background: rgba(22, 20, 15, .78); color: var(--cream); text-shadow: none;
+      font-size: 16px; line-height: 1.1;
+    }
     /* Chips are the primary control on touch (the tray's own compartments
-       are tiny here) — left-align to the column and give them room to wrap
-       to two rows. */
+       are tiny here), so they line up with the text column. */
     .verb-chips { justify-content: flex-start; gap: 8px; margin-top: 12px; }
-    .verb-chip { padding: 13px 15px; } /* ~44px tall — comfortable touch target */
+    .verb-chip { padding: 13px 15px; min-height: 44px; } /* comfortable touch target */
+    /* Upright phones: all five share one row. The numbers go to make room;
+       the note underneath still shows them. */
+    @media (max-width: 560px) {
+      .verb-chips { flex-wrap: nowrap; gap: 6px; width: calc(100vw - 40px); }
+      .verb-chip { flex: 1 1 auto; min-width: 0; justify-content: center; align-items: center; padding: 0 4px; letter-spacing: 0.06em; }
+      .verb-chip .n { display: none; }
+    }
     .whimsy-notes {
       position: static; inset: auto; pointer-events: auto;
       width: 100%;
@@ -2364,6 +2380,28 @@
     });
   }
 
+  // Header colour follows whatever is under the middle of the bar right now.
+  // Measured live on every scroll, so it can't go stale when the layout
+  // shifts or the page jumps, and it works without the animation libraries.
+  // The open menu is cream, so the bar stays light over it.
+  function syncNav() {
+    const nav = document.querySelector(".nav");
+    const mid = nav.offsetHeight / 2;
+    const menuOpen = !document.getElementById("mobile-menu").hidden;
+    const isOver = (id) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      return !menuOpen && r.top <= mid && r.bottom > mid;
+    };
+    nav.classList.toggle("over-dark", isOver("reflections"));
+    nav.classList.toggle("over-tray", isOver("whimsy"));
+  }
+  function wireNavColour() {
+    window.addEventListener("scroll", syncNav, { passive: true });
+    window.addEventListener("resize", syncNav);
+    window.addEventListener("load", syncNav);
+    syncNav();
+  }
+
   function wireMobileMenu() {
     const burger = document.getElementById("nav-burger");
     const menu = document.getElementById("mobile-menu");
@@ -2373,6 +2411,7 @@
       menu.hidden = !open;
       // Lock the page behind the overlay while it's open.
       document.documentElement.style.overflow = open ? "hidden" : "";
+      syncNav();
     };
     burger.addEventListener("click", () => setOpen(menu.hidden));
     // Close before the anchor navigates so the target section is scrollable.
@@ -2395,6 +2434,7 @@
   wireEmailCopy();
   wireEggTaps();
   wireMobileMenu();
+  wireNavColour();
 
   /* ===== Scroll & choreography ===== */
   const PHONE = window.matchMedia("(max-width: 900px)").matches;
@@ -2746,7 +2786,16 @@
     // bottom of a 100svh section (e.g. the About stats row at ~88% down the
     // viewport when the section snaps in), leaving them stuck at opacity:0
     // until the user scrolled past and back.
+    //
+    // Phones: a thumb scrolls faster than a fade, so content there is never
+    // hidden. It starts readable and settles as it enters the screen.
+    const settleIn = (el, y) => gsap.fromTo(el,
+      { opacity: 0.5, y },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top bottom" } }
+    );
     document.querySelectorAll("[data-reveal]").forEach((el) => {
+      if (PHONE && !el.classList.contains("work-card")) { settleIn(el, 14); return; }
       // Portrait: a curtain wipe downward instead of the standard fade-up.
       if (el.getAttribute("data-reveal") === "wipe") {
         gsap.fromTo(el,
@@ -2788,20 +2837,18 @@
       const cards = gsap.utils.toArray(".work-card", grid);
       if (!cards.length) return;
 
+      // Phones: the cards are full-width list rows. Like everything else
+      // there, they are readable from the start and just settle in.
+      if (PHONE) { cards.forEach((card) => settleIn(card, 14)); return; }
+
       // Entry angles exactly match the reference site (ritupd.netlify.app):
       // alternating ±2.2° — even-index cards lean left, odd lean right.
       // y: 54 also matches the reference `{ opacity: 0, y: 54, rotation: tilt }`.
       const entryRots = cards.map((_, i) => (i % 2 === 0) ? -2.2 : 2.2);
 
-      // Mobile: the cards are full-width list rows, where a tilt would look
-      // broken. They rise a short way instead.
-      const MOBILE_ENTRY = window.matchMedia("(max-width: 900px)").matches;
-
       // Immediately park cards in their hidden entry state.
       cards.forEach((card, i) =>
-        gsap.set(card, MOBILE_ENTRY
-          ? { opacity: 0, y: 18 }
-          : { opacity: 0, y: 54, rotation: entryRots[i] })
+        gsap.set(card, { opacity: 0, y: 54, rotation: entryRots[i] })
       );
 
       let played = false;
@@ -2813,41 +2860,29 @@
         // lagSmoothing(0) is active and IO fires on a freshly-loaded page.
         // delay:0.1 gives the GSAP ticker one stable tick before the animation
         // starts, so all three cards begin from their correct gsap.set state.
-        gsap.to(cards, MOBILE_ENTRY
-          ? {
-              opacity: 1,
-              y: 0,
-              duration: 0.7,
-              ease: "expo.out",
-              stagger: 0.08,
-              clearProps: "transform",
-            }
-          : {
-              opacity: 1,
-              y: 0,
-              rotation: 0,             // land completely straight, matching reference site
-              duration: 1.15,          // identical to ritupd.netlify.app
-              ease: "expo.out",        // identical to ritupd.netlify.app
-              stagger: 0.13,           // 130 ms between each card
-              delay: 0.1,              // stabilise ticker before first frame fires
-              clearProps: "transform", // hand transform back to CSS so hover works
-            });
+        gsap.to(cards, {
+          opacity: 1,
+          y: 0,
+          rotation: 0,             // land completely straight, matching reference site
+          duration: 1.15,          // identical to ritupd.netlify.app
+          ease: "expo.out",        // identical to ritupd.netlify.app
+          stagger: 0.13,           // 130 ms between each card
+          delay: 0.1,              // stabilise ticker before first frame fires
+          clearProps: "transform", // hand transform back to CSS so hover works
+        });
       };
 
       // Single trigger: IntersectionObserver watches actual viewport visibility,
       // independent of how scroll got there — browser restore on refresh,
       // Lenis snap navigation, keyboard, or any other path.
-      // Desktop: threshold 0.5 fires once the section is half visible (cards
-      // in view). Mobile: fire as soon as the list itself starts to enter, so
-      // a fast scroll never lands on empty ink, and a short landscape screen
-      // that can't hold half the section still reveals it.
+      // Threshold 0.5 fires once the section is half visible (cards in view).
       const io = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting) {
           io.disconnect();
           playCards();
         }
-      }, { threshold: MOBILE_ENTRY ? 0 : 0.5 });
-      io.observe(MOBILE_ENTRY ? grid : section);
+      }, { threshold: 0.5 });
+      io.observe(section);
     })();
 
 
@@ -2876,6 +2911,9 @@
         }
       };
       Array.from(el.childNodes).forEach(wrap);
+
+      // y: 0 because the email pill is placed against this heading.
+      if (PHONE) { el.classList.add("split-done"); settleIn(el, 0); return; }
 
       const inners = el.querySelectorAll(".word > span");
       // Apply initial state via GSAP+class so it only takes effect if GSAP
@@ -2926,17 +2964,6 @@
       );
     }
 
-    // ---- Nav inversion over the night chapter ----
-    // 64px ≈ the nav bar's height; toggle when the dark section passes
-    // underneath it in either direction.
-    ScrollTrigger.create({
-      trigger: "#reflections",
-      start: "top 64px",
-      end: "bottom 64px",
-      onToggle: (self) =>
-        document.querySelector(".nav")?.classList.toggle("over-dark", self.isActive),
-    });
-
     // ---- Bento assembly ----
     // The section's signature beat: the empty tray fades in, then the five
     // foods drop into their compartments one by one (slight tumble, settles
@@ -2956,26 +2983,37 @@
       runTour();
     };
 
-    gsap.timeline({
-      scrollTrigger: { trigger: "#whimsy", start: "top 60%" },
-    })
-      .fromTo("#bento .bento-bg",
-        { opacity: 0, scale: 0.965 },
-        { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" })
-      .fromTo(bentoCells,
-        { opacity: 0, y: -70, rotation: (i) => tumble[i % tumble.length] },
-        { opacity: 1, y: 0, rotation: 0, duration: 0.85, ease: "back.out(1.6)",
-          stagger: 0.11, clearProps: "transform,opacity" },
-        "-=0.25")
-      .fromTo("#whimsy-notes",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.6 },
-        "-=0.3")
-      .fromTo(["#tray-hint", "#verb-chips"],
-        { opacity: 0 },
-        { opacity: 1, duration: 0.6, stagger: 0.08 },
-        "-=0.3")
-      .call(maybeTour, null, "+=0.35");
+    if (PHONE) {
+      // Phones: the tray is already set and the foods only bob into place.
+      // No tour either: the note under the tray would change mid-read.
+      gsap.fromTo(bentoCells,
+        { y: -14 },
+        { y: 0, duration: 0.55, ease: "back.out(1.6)", stagger: 0.05,
+          clearProps: "transform",
+          scrollTrigger: { trigger: "#bento", start: "top 90%" } }
+      );
+    } else {
+      gsap.timeline({
+        scrollTrigger: { trigger: "#whimsy", start: "top 60%" },
+      })
+        .fromTo("#bento .bento-bg",
+          { opacity: 0, scale: 0.965 },
+          { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" })
+        .fromTo(bentoCells,
+          { opacity: 0, y: -70, rotation: (i) => tumble[i % tumble.length] },
+          { opacity: 1, y: 0, rotation: 0, duration: 0.85, ease: "back.out(1.6)",
+            stagger: 0.11, clearProps: "transform,opacity" },
+          "-=0.25")
+        .fromTo("#whimsy-notes",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.6 },
+          "-=0.3")
+        .fromTo(["#tray-hint", "#verb-chips"],
+          { opacity: 0 },
+          { opacity: 1, duration: 0.6, stagger: 0.08 },
+          "-=0.3")
+        .call(maybeTour, null, "+=0.35");
+    }
 
     // ---- Marquee loop ----
     const marquee = document.getElementById("marquee");
@@ -3019,7 +3057,16 @@
   // Desktop waits for the full load. Phones start now: this script is the last
   // thing in the body, and load also waits on third-party scripts that can take
   // seconds on mobile data. ScrollTrigger re-measures by itself on load.
-  if (PHONE) startPage();
+  // Once that load is done, fetch the portrait and tray art ahead of time so a
+  // menu jump doesn't land on an empty frame (skipped in data-saver mode).
+  if (PHONE) {
+    startPage();
+    window.addEventListener("load", () => {
+      if (navigator.connection?.saveData) return;
+      document.querySelectorAll(".portrait-img, .bento-bg, #bento .food-default")
+        .forEach((img) => { img.loading = "eager"; });
+    });
+  }
   else window.addEventListener("load", startPage);
   </script>
 </body>
