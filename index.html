@@ -416,6 +416,8 @@
   .scroll-cue .scribble { width: 26px; height: 44px; overflow: visible; }
   .scroll-cue .scribble path { stroke: var(--ink-mute); stroke-width: 2.5; }
 
+  .hero-cta { display: none; } /* phones only, see the mobile block */
+
   .hero-margin {
     display: flex; flex-direction: column;
     gap: 12px;
@@ -1546,7 +1548,14 @@
     .ghost-num.left  { left: -6vw; }
 
     /* -- Hero: the diagonal becomes a stacked cascade -- */
-    .hero { padding: 0 20px calc(18px + env(safe-area-inset-bottom)); }
+    /* Headline, positioning line and button sit together as one group, with
+       the spare height split above and below it (more below), so a recruiter sees who
+       this is and where the work is without scrolling. */
+    .hero {
+      padding: 0 20px calc(18px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column;
+    }
+    .hero::after { content: ""; flex: 2 0 0; }
     .hero-top {
       height: auto;
       padding: calc(80px + env(safe-area-inset-top)) 0 0;
@@ -1554,15 +1563,24 @@
       gap: 3px;
       font-size: 10px;
     }
-    .hero-stage { padding: 16px 0; } /* keeps short screens from crowding the headline */
+    .hero-stage { flex: 1 0 auto; justify-content: flex-end; padding: 16px 0 0; } /* keeps short screens from crowding the headline */
     .hero-headline { gap: clamp(8px, 1.8vh, 18px); }
     .hero-row { gap: 8px 14px; }
-    .h-word { font-size: clamp(52px, 16.5vw, 86px); }
+    .h-word { font-size: clamp(44px, 14.2vw, 86px); }
     .h-thin { font-size: clamp(22px, 6.6vw, 32px); }
     .hero-row.row-2 { justify-content: flex-start; padding-right: 0; padding-left: 9vw; }
-    .hero-foot { flex-direction: column-reverse; align-items: stretch; gap: 26px; padding-top: 16px; }
+    .hero-foot { flex-direction: column; align-items: flex-start; gap: clamp(18px, 3vh, 28px); padding-top: clamp(20px, 3.6vh, 34px); }
     .hero-margin { max-width: none; padding-left: 16px; gap: 10px; }
-    .scroll-cue { align-self: center; }
+    .scroll-cue { display: none; } /* the button does this job here */
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 48px; padding: 0 24px;
+      border-radius: 999px;
+      background: var(--ink); color: var(--bg);
+      font-family: "JetBrains Mono"; font-size: var(--mono-md);
+      letter-spacing: var(--mono-track); text-transform: uppercase;
+    }
+    .hero-cta:active { background: var(--accent-text); }
     /* Egg captions are always visible: nothing on a phone hints that a word
        can be hovered or tapped. In the headline each sits under its word;
        width: 0 + min-width: 100% wraps it to the word's own width so it never
@@ -1576,6 +1594,15 @@
       margin-top: 6px; padding: 0;
       font-size: clamp(19px, 5.2vw, 26px); line-height: 1;
       font-style: normal; white-space: normal;
+    }
+    /* The long caption may run a little past "Builder" to stay on two lines. */
+    .row-2 .egg .egg-label { min-width: calc(100% + 40px); }
+    /* Short screens: drop the chapter line so the button still fits, and on
+       phones turned sideways use a smaller headline too. */
+    @media (max-height: 600px) { .hero-top span { display: none; } }
+    @media (max-height: 500px) {
+      .h-word { font-size: 52px; }
+      .row-2 .egg .egg-label { min-width: calc(100% + 170px); }
     }
     /* In running text they read as a scribbled aside right after the word. */
     .sync-line .egg { display: inline; }
@@ -1808,6 +1835,7 @@
             <span>Currently - Staff Product Manager at GE Vernova</span>
           </div>
         </aside>
+        <a class="hero-cta" href="#reflections">Read my work <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -1896,7 +1924,7 @@
            .dek-more marks the part of a description that phones leave out. -->
       <div class="work-grid">
 
-        <a class="work-card cat-essay has-thumb" href="https://open.substack.com/pub/rituparnade/p/from-paper-travelers-towards-zero" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
+        <a class="work-card cat-essay has-thumb" href="https://rituparnade.substack.com/p/from-paper-travelers-towards-zero" target="_blank" rel="noreferrer" data-cursor="hover" data-reveal>
           <div class="work-card-top">
             <span class="work-card-category">
               <svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.4-5 6.8-8.3 6.8-11.4A6.8 6.8 0 1 0 5.2 10.6C5.2 13.7 7.6 17 12 22Z"/><circle cx="12" cy="10.4" r="2.3"/></svg>
@@ -2667,7 +2695,7 @@
       drawScribble("#scribble-always", { delay: at(1.5), duration: 1.1 });
 
       // Bio margin-note fades up after the headline finishes
-      const heroBioBits = document.querySelectorAll('#hero-context [data-hc]');
+      const heroBioBits = document.querySelectorAll('#hero-context [data-hc], .hero-cta');
       gsap.set(heroBioBits, { y: 18, opacity: 0 });
       gsap.to(heroBioBits, {
         y: 0, opacity: 1,
@@ -2676,14 +2704,16 @@
       });
 
       // Scroll cue: arrow draws in last, then the whole cue idles with a
-      // gentle handwritten bob.
-      gsap.set("#scroll-cue", { opacity: 0 });
-      gsap.to("#scroll-cue", { opacity: 1, duration: 0.8, delay: at(2.0) });
-      drawScribble("#scroll-cue .scribble", { delay: at(2.1), duration: 0.7 });
-      gsap.to("#scroll-cue .scribble", {
-        y: 5, repeat: -1, yoyo: true, duration: 0.9,
-        ease: "sine.inOut", delay: at(2.8),
-      });
+      // gentle handwritten bob. Phones show the "Read my work" button instead.
+      if (!PHONE) {
+        gsap.set("#scroll-cue", { opacity: 0 });
+        gsap.to("#scroll-cue", { opacity: 1, duration: 0.8, delay: at(2.0) });
+        drawScribble("#scroll-cue .scribble", { delay: at(2.1), duration: 0.7 });
+        gsap.to("#scroll-cue .scribble", {
+          y: 5, repeat: -1, yoyo: true, duration: 0.9,
+          ease: "sine.inOut", delay: at(2.8),
+        });
+      }
     }
 
     // Hero exit — the two headline rows slide apart horizontally (the
@@ -2700,9 +2730,14 @@
       yPercent: -14, opacity: 0.1, ease: "none",
       scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom 25%", scrub: true },
     });
+    // On phones the foot sits mid-screen, so it stays readable for longer.
     gsap.to(".hero-foot", {
       opacity: 0, ease: "none",
-      scrollTrigger: { trigger: "#hero", start: "top top", end: "40% top", scrub: true },
+      scrollTrigger: {
+        trigger: "#hero", scrub: true,
+        start: PHONE ? "25% top" : "top top",
+        end: PHONE ? "bottom 15%" : "40% top",
+      },
     });
 
     // ---- generic reveal ----
